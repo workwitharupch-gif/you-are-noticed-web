@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <title>You Are Noticed — Peeping Cyclops Monster Mark (Dark)</title>
+  <rect width="160" height="160" rx="20" fill="#080808"/>
+  <g transform="translate(8, 22) scale(0.72)">
+    <path d="M 71 21 C 86 6 115 4 133 15 C 136 17 134 23 129 21 C 114 14 89 16 76 26 C 72 28 68 24 71 21 Z" fill="#FFD400"/>
+    <path d="M 44 132
+    C 41 122 41 112 45 103
+    Q 34 99 31 92 Q 40 90 47 86
+    Q 35 77 35 68 Q 45 69 54 67
+    Q 45 53 49 44 Q 59 50 67 51
+    Q 63 35 73 29 Q 81 39 88 43
+    Q 93 26 108 24 Q 106 37 111 41
+    Q 125 29 139 34 Q 133 46 135 52
+    Q 150 45 159 55 Q 149 64 148 70
+    Q 163 69 169 80 Q 157 86 154 91
+    Q 166 95 166 105 Q 155 106 152 109
+    C 156 116 157 124 156 132 Z" fill="#FFFFFF"/>
+    
+      <circle cx="100" cy="87" r="34" fill="#FFFFFF" stroke="#080808" stroke-width="5.5"/>
+      <g class="yan-eye-pupil">
+        <circle cx="106" cy="86" r="21.5" fill="#FFD400"/>
+        <circle cx="108" cy="86" r="12" fill="#EF001D"/>
+        <circle cx="108" cy="86" r="4.8" fill="#080808"/>
+        <path d="M 106 86 L 128 70 A 26 26 0 0 1 131 85 Z" fill="#FFFFFF"/>
+      </g>
+    
+    <path d="M 18 134 C 16 121 22 111 33 111 C 43 111 52 117 55 128 C 57 134 55 139 51 140 C 48 140 46 136 45 131 C 44 138 40 142 36 142 C 32 142 30 137 30 131 C 28 137 24 141 21 140 C 18 139 18 137 18 134 Z" fill="#FFFFFF" stroke="#080808" stroke-width="4" stroke-linejoin="round"/>
+    
+    <path d="M 182 134 C 184 121 178 111 167 111 C 157 111 148 117 145 128 C 143 134 145 139 149 140 C 152 140 154 136 155 131 C 156 138 160 142 164 142 C 168 142 170 137 170 131 C 172 137 176 141 179 140 C 182 139 182 137 182 134 Z" fill="#FFFFFF" stroke="#080808" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>

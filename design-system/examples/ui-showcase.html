@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="You Are Noticed Design Language v3.2 locked showcase: Peeping Cyclops interactive monster eye, Bricolage Grotesque posters, Newsreader editorial blogs, Geist UI, and JetBrains Mono receipts." />
+  <title>You Are Noticed: Live Design Language Showcase (v3.2 Locked)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Geist:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../tokens/tokens.css" />
+  <style>
+/* Hallmark · v2.0.0 · custom (DESIGN.md v3.2 locked) · genre editorial · signature: interactive Peeping Cyclops eye + Locked Bricolage/Newsreader/Geist/JetBrains typography */
+/* Critique: Pairs the cursor-tracking Peeping Cyclops monster eye and Bricolage Grotesque hero slams with Geist Swiss UI, Newsreader optical-serif GTM essays, and JetBrains Mono proof receipts. */
+/* waive 7b: DESIGN.md locks crisp #FFFFFF gallery-white bands and white type on #080808 ink to anchor Signal Yellow #FFD400 and Alert Red #EF001D */
+/* waive 37: DESIGN.md locks 4 dedicated SIL OFL voices (Bricolage Grotesque posters, Newsreader long-form essays, Geist UI, JetBrains Mono data receipts) */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--yan-white);
+  color: var(--yan-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input {
+  font-family: inherit;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* ================= MASTHEAD WITH INTERACTIVE PEEPING CYCLOPS ================= */
+.site-header {
+  background-color: var(--yan-white);
+  border-bottom: 2px solid var(--yan-ink);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: 76px;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.monster-badge {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.monster-badge .eye-pupil {
+  transition: transform 80ms linear;
+}
+
+.brand-word {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.25rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--yan-ink);
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.nav-link {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--yan-text-primary);
+  padding-block: var(--space-2);
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--dur-fast) var(--ease-out-expo);
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  border-bottom-color: var(--yan-ink);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-control);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform var(--dur-fast) var(--ease-out-expo), background-color var(--dur-fast) var(--ease-out-expo), color var(--dur-fast) var(--ease-out-expo);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-ink {
+  background-color: var(--yan-ink);
+  color: var(--yan-white);
+  border-color: var(--yan-ink);
+}
+
+.btn-ink:hover {
+  background-color: var(--yan-ink-elevated);
+  transform: translateY(-1px);
+}
+
+.btn-outline-ink {
+  background-color: transparent;
+  color: var(--yan-ink);
+  border-color: var(--yan-ink);
+}
+
+.btn-outline-ink:hover {
+  background-color: var(--yan-ink);
+  color: var(--yan-white);
+}
+
+.btn-yellow {
+  background-color: var(--yan-yellow);
+  color: var(--yan-ink);
+  border-color: var(--yan-ink);
+}
+
+.btn-yellow:hover {
+  background-color: var(--yan-white);
+  transform: translateY(-1px);
+}
+
+/* ================= HERO (BEAT 1: SIGNAL YELLOW FULL-BLEED POSTER) ================= */
+.hero-band {
+  position: relative;
+  background-color: var(--yan-yellow);
+  color: var(--yan-ink);
+  border-bottom: 2px solid var(--yan-ink);
+  overflow: hidden;
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+}
+
+.hero-bg-plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  z-index: 1;
+  animation: heroRise var(--dur-hero) var(--ease-out-expo) both;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  padding-block: var(--space-8);
+}
+
+.hero-copy {
+  max-width: 460px;
+  min-width: 0;
+}
+
+.hero-display {
+  margin: 0;
+  font-family: var(--font-campaign);
+  font-weight: 800;
+  font-size: clamp(3rem, 5.4vw, 4.9rem);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  color: var(--yan-ink);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.red-square {
+  display: inline-block;
+  width: 0.21em;
+  height: 0.21em;
+  background-color: var(--yan-red);
+  margin-left: 0.07em;
+  vertical-align: baseline;
+}
+
+.hero-question {
+  margin: var(--space-4) 0 var(--space-6);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(1.3rem, 2.1vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--yan-ink);
+  max-width: 24ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0.15;
+    transform: translateY(14px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ================= SECTION 2: THE OGILVY TURN ================= */
+.ogilvy-band {
+  background-color: var(--yan-white);
+  padding-block: var(--space-9);
+  border-bottom: 1px solid var(--yan-border-light);
+}
+
+.ogilvy-top {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.section-h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: var(--text-h1);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: var(--yan-ink);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.section-lead {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(1.25rem, 1.65vw, 1.5rem);
+  line-height: 1.5;
+  color: var(--yan-text-primary);
+  max-width: 54ch;
+}
+
+.section-sub {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-body);
+  color: var(--yan-text-secondary);
+  max-width: 56ch;
+}
+
+.proof-strip {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 2px solid var(--yan-ink);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-7);
+}
+
+.proof-num {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  line-height: 1.05;
+  color: var(--yan-ink);
+}
+
+.proof-label {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--yan-text-secondary);
+  line-height: 1.45;
+}
+
+/* ================= VELVET ROPE QUALIFIER ================= */
+.qualifier-band {
+  background-color: var(--yan-paper);
+  padding-block: var(--space-8);
+  border-bottom: 1px solid var(--yan-border-light);
+}
+
+.qualifier-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.section-h2 {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: var(--text-h2);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--yan-ink);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.q-group {
+  margin-top: var(--space-5);
+}
+
+.q-label {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--yan-ink);
+  margin-bottom: var(--space-2);
+}
+
+.choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.choice-btn {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-control);
+  border: 1.5px solid var(--yan-border-light);
+  background-color: var(--yan-white);
+  color: var(--yan-ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out-expo), border-color var(--dur-fast) var(--ease-out-expo), color var(--dur-fast) var(--ease-out-expo);
+}
+
+.choice-btn:hover {
+  border-color: var(--yan-ink);
+}
+
+.choice-btn[aria-pressed="true"] {
+  background-color: var(--yan-ink);
+  border-color: var(--yan-ink);
+  color: var(--yan-yellow);
+}
+
+.route-panel {
+  background-color: var(--yan-white);
+  border: 2px solid var(--yan-ink);
+  border-radius: var(--radius-card);
+  padding: var(--space-6);
+}
+
+.route-title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: var(--text-h3);
+  color: var(--yan-ink);
+  text-wrap: balance;
+}
+
+.route-status {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sharp);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  background-color: var(--yan-yellow);
+  color: var(--yan-ink);
+  margin-bottom: var(--space-4);
+}
+
+.route-body {
+  margin: 0 0 var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--yan-text-secondary);
+}
+
+.route-meta {
+  border-top: 1px solid var(--yan-border-light);
+  padding-top: var(--space-4);
+  margin-bottom: var(--space-5);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--yan-ink);
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* ================= SYSTEM A EDITORIAL BLOG SPECIMEN ================= */
+.editorial-band {
+  background-color: var(--yan-white);
+  padding-block: var(--space-9);
+  border-bottom: 1px solid var(--yan-border-light);
+}
+
+.editorial-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.editorial-h1 {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  font-size: var(--text-blog-h1);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--yan-ink);
+  text-wrap: balance;
+}
+
+.editorial-body {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-editorial);
+  font-size: var(--text-blog-body);
+  line-height: 1.72;
+  color: var(--yan-ink);
+  max-width: var(--container-reading);
+}
+
+.mono-chip {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background-color: var(--yan-paper);
+  border: 1px solid var(--yan-border-light);
+  padding: 2px 6px;
+  border-radius: var(--radius-sharp);
+}
+
+.editorial-quote {
+  margin: var(--space-5) 0 0;
+  padding: var(--space-4) var(--space-5);
+  background-color: var(--yan-paper);
+  border-left: 4px solid var(--yan-ink);
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.35rem;
+  line-height: 1.42;
+  color: var(--yan-ink);
+}
+
+/* ================= THE BURN TEST (INK THEATRICAL BAND) ================= */
+.burn-band {
+  background-color: var(--yan-ink);
+  color: var(--yan-text-on-ink);
+  padding-block: var(--space-9);
+}
+
+.burn-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-bottom: var(--space-7);
+}
+
+.burn-title {
+  margin: 0;
+  font-family: var(--font-campaign);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 4.4vw, 3.8rem);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  color: var(--yan-white);
+  text-wrap: balance;
+}
+
+.burn-sub {
+  margin: var(--space-3) 0 0;
+  color: var(--yan-text-muted-on-ink);
+  max-width: 54ch;
+}
+
+.currency-toggle {
+  display: inline-flex;
+  border: 1px solid var(--yan-border-dark);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+}
+
+.curr-btn {
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  background-color: var(--yan-ink-elevated);
+  color: var(--yan-text-muted-on-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.curr-btn[aria-pressed="true"] {
+  background-color: var(--yan-yellow);
+  color: var(--yan-ink);
+}
+
+.burn-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: var(--space-7);
+  align-items: stretch;
+}
+
+.burn-controls,
+.burn-readout {
+  background-color: var(--yan-ink-elevated);
+  border: 1px solid var(--yan-border-dark);
+  border-radius: var(--radius-card);
+  padding: var(--space-6);
+}
+
+.burn-controls {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.burn-readout {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.slider-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--space-3);
+}
+
+.slider-name {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--yan-white);
+}
+
+.slider-val {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--yan-yellow);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--yan-yellow);
+  cursor: pointer;
+}
+
+.burn-zone-tag {
+  display: inline-block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sharp);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.zone-pass {
+  background-color: var(--yan-yellow);
+  color: var(--yan-ink);
+}
+
+.zone-warn {
+  background-color: var(--yan-red);
+  color: var(--yan-white);
+}
+
+.burn-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-7);
+  border-top: 1px solid var(--yan-border-dark);
+  border-bottom: 1px solid var(--yan-border-dark);
+  padding-block: var(--space-5);
+}
+
+.bm-label {
+  font-size: var(--text-xs);
+  color: var(--yan-text-muted-on-ink);
+}
+
+.bm-num {
+  margin-top: var(--space-1);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--yan-white);
+}
+
+.burn-verdict {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--yan-text-on-ink);
+  line-height: 1.55;
+}
+
+/* ================= CRAFT OBSESSION & LAB DOORWAY ================= */
+.crane-band {
+  position: relative;
+  background-color: var(--yan-white);
+  border-bottom: 2px solid var(--yan-ink);
+  overflow: hidden;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+}
+
+.crane-plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  z-index: 1;
+}
+
+.crane-inner {
+  position: relative;
+  z-index: 2;
+  padding-block: var(--space-8);
+}
+
+.crane-copy {
+  max-width: 540px;
+}
+
+.doorway-band {
+  position: relative;
+  background-color: var(--yan-red);
+  color: var(--yan-white);
+  border-bottom: 2px solid var(--yan-ink);
+  overflow: hidden;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+}
+
+.doorway-plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  z-index: 1;
+}
+
+.doorway-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-7);
+  padding-block: var(--space-8);
+}
+
+.doorway-copy {
+  grid-column: 2;
+}
+
+.doorway-title {
+  margin: 0;
+  font-family: var(--font-campaign);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 4.4vw, 3.9rem);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  color: var(--yan-white);
+  text-wrap: balance;
+}
+
+.doorway-sub {
+  margin: var(--space-4) 0 var(--space-6);
+  font-size: var(--text-body-lg);
+  color: var(--yan-white);
+  max-width: 40ch;
+}
+
+/* ================= LAB MODE WORKBENCH PREVIEW ================= */
+.lab-band {
+  background-color: var(--yan-paper);
+  padding-block: var(--space-9);
+}
+
+.lab-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-5);
+  border-bottom: 2px solid var(--yan-ink);
+  margin-bottom: var(--space-6);
+}
+
+.lab-topbar img {
+  height: 38px;
+  width: auto;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.filter-tab {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--yan-border-light);
+  background-color: var(--yan-white);
+  color: var(--yan-ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.filter-tab[aria-selected="true"] {
+  background-color: var(--yan-ink);
+  border-color: var(--yan-ink);
+  color: var(--yan-yellow);
+}
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-7);
+}
+
+.lab-card {
+  background-color: var(--yan-white);
+  border: 1px solid var(--yan-border-light);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.lab-card[hidden] {
+  display: none;
+}
+
+.lab-card-title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: var(--text-h3);
+  color: var(--yan-ink);
+}
+
+.lab-card-desc {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--yan-text-secondary);
+}
+
+.lab-meta {
+  margin-top: var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--yan-text-secondary);
+}
+
+.lab-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--yan-border-light);
+}
+
+.lab-price {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--text-body);
+  color: var(--yan-ink);
+}
+
+.lab-link {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  color: var(--yan-ink);
+  border-bottom: 2px solid var(--yan-ink);
+  white-space: nowrap;
+}
+
+/* ================= FOOTER MAST ================= */
+.site-footer {
+  background-color: var(--yan-ink);
+  color: var(--yan-text-on-ink);
+  padding-block: var(--space-7);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.footer-inner img {
+  height: 36px;
+  width: auto;
+}
+
+.footer-note {
+  font-size: var(--text-sm);
+  color: var(--yan-text-muted-on-ink);
+  margin: 0;
+}
+
+@media (max-width: 1024px) {
+  .hero-band,
+  .crane-band,
+  .doorway-band {
+    display: block;
+    min-height: 0;
+  }
+  .hero-bg-plate,
+  .crane-plate,
+  .doorway-plate {
+    position: relative;
+    height: 340px;
+  }
+  .hero-bg-plate,
+  .crane-plate {
+    object-position: 86% center;
+  }
+  .doorway-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .doorway-copy {
+    grid-column: 1;
+  }
+  .ogilvy-top,
+  .qualifier-grid,
+  .editorial-grid,
+  .burn-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .proof-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lab-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    padding-inline: var(--space-4);
+  }
+  .header-inner {
+    height: 64px;
+    gap: var(--space-2);
+  }
+  .monster-badge {
+    width: 34px;
+    height: 34px;
+  }
+  .brand-word {
+    font-size: 1rem;
+  }
+  .header-inner .btn {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-xs);
+  }
+  .nav-links {
+    display: none;
+  }
+  .proof-strip,
+  .burn-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+  </style>
+</head>
+<body>
+
+  <!-- STUDIO MASTHEAD WITH INTERACTIVE CURSOR-TRACKING MONSTER EYE -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#top" class="brand-lockup" aria-label="You Are Noticed home">
+        <svg class="monster-badge" id="live-monster-eye" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+          <rect width="160" height="160" rx="22" fill="#FFD400" stroke="#080808" stroke-width="5"/>
+          <g transform="translate(8, 22) scale(0.72)">
+            <path d="M 71 21 C 86 6 115 4 133 15 C 136 17 134 23 129 21 C 114 14 89 16 76 26 C 72 28 68 24 71 21 Z" fill="#080808"/>
+            <path d="M 44 132 C 41 122 41 112 45 103 Q 34 99 31 92 Q 40 90 47 86 Q 35 77 35 68 Q 45 69 54 67 Q 45 53 49 44 Q 59 50 67 51 Q 63 35 73 29 Q 81 39 88 43 Q 93 26 108 24 Q 106 37 111 41 Q 125 29 139 34 Q 133 46 135 52 Q 150 45 159 55 Q 149 64 148 70 Q 163 69 169 80 Q 157 86 154 91 Q 166 95 166 105 Q 155 106 152 109 C 156 116 157 124 156 132 Z" fill="#080808"/>
+            <circle cx="100" cy="87" r="34" fill="#FFFFFF" stroke="#080808" stroke-width="5.5"/>
+            <g class="eye-pupil" id="monster-pupil">
+              <circle cx="105" cy="86" r="21.5" fill="#FFD400"/>
+              <circle cx="107" cy="86" r="12" fill="#EF001D"/>
+              <circle cx="107" cy="86" r="4.8" fill="#080808"/>
+              <path d="M 105 86 L 127 70 A 26 26 0 0 1 130 85 Z" fill="#FFFFFF"/>
+            </g>
+            <path d="M 18 134 C 16 121 22 111 33 111 C 43 111 52 117 55 128 C 57 134 55 139 51 140 C 48 140 46 136 45 131 C 44 138 40 142 36 142 C 32 142 30 137 30 131 C 28 137 24 141 21 140 C 18 139 18 137 18 134 Z" fill="#080808" stroke="#FFD400" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M 182 134 C 184 121 178 111 167 111 C 157 111 148 117 145 128 C 143 134 145 139 149 140 C 152 140 154 136 155 131 C 156 138 160 142 164 142 C 168 142 170 137 170 131 C 172 137 176 141 179 140 C 182 139 182 137 182 134 Z" fill="#080808" stroke="#FFD400" stroke-width="4" stroke-linejoin="round"/>
+          </g>
+        </svg>
+        <span class="brand-word">YOU ARE NOTICED<span class="red-square" aria-hidden="true"></span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="#qualifier">Studio</a>
+        <a class="nav-link" href="#editorial">Journal</a>
+        <a class="nav-link" href="#burn-test">The Burn Test</a>
+        <a class="nav-link" href="#lab">Lab</a>
+      </nav>
+      <a class="btn btn-ink" href="#qualifier">Check Q1 fit</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- BEAT 1: SIGNAL YELLOW FULL-BLEED POSTER HERO -->
+    <section class="hero-band" aria-label="Hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <h1 class="hero-display">YOU ARE<br /><span class="nowrap">NOTICED<span class="red-square" aria-hidden="true"></span></span></h1>
+          <p class="hero-question">Do we still need to explain it?</p>
+          <div class="hero-actions">
+            <a class="btn btn-ink" href="#qualifier">See if Studio fits</a>
+            <a class="btn btn-outline-ink" href="#lab">Browse Free Lab</a>
+          </div>
+        </div>
+      </div>
+      <img
+        class="hero-bg-plate"
+        src="hero_saas_peeping_v3.jpg"
+        alt="A SaaS founder calmly smiling at his laptop while a curious neighbour, rival CEOs, and startup builders peek over his shoulder"
+      />
+    </section>
+
+    <!-- BEAT 2: THE OGILVY TURN -->
+    <section class="ogilvy-band">
+      <div class="wrap">
+        <div class="ogilvy-top">
+          <h2 class="section-h1">Fine. Here is the serious part.</h2>
+          <div>
+            <p class="section-lead">
+              You Are Noticed is a creative and distribution house for software and modern brands. We pair original creative craft with real market data, honest attribution, and growth systems built to compound.
+            </p>
+            <p class="section-sub">
+              Most SaaS teams do not have a product problem. They have an invisible-distribution problem, a broken pixel, or safe ads nobody pauses for.
+            </p>
+          </div>
+        </div>
+
+        <div class="proof-strip" aria-label="Verified system inventory">
+          <div>
+            <div class="proof-num">5,405</div>
+            <div class="proof-label">Real SaaS ad creatives dissected in our system</div>
+          </div>
+          <div>
+            <div class="proof-num">250+</div>
+            <div class="proof-label">Live ChatGPT sponsored search cards captured</div>
+          </div>
+          <div>
+            <div class="proof-num">2,006</div>
+            <div class="proof-label">Paid-ad leak scenarios audited across channels</div>
+          </div>
+          <div>
+            <div class="proof-num">60 days</div>
+            <div class="proof-label">Distribution infrastructure built before scaling</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SYSTEM A EDITORIAL BLOG SPECIMEN (NEWSREADER SERIF + JETBRAINS MONO) -->
+    <section id="editorial" class="editorial-band">
+      <div class="wrap editorial-grid">
+        <article>
+          <h2 class="editorial-h1">Why Meta Ads Fail for Indian SaaS Founders (And the Math That Fixes Them)</h2>
+          <p class="editorial-body">
+            When your software category bids <span class="mono-chip">$13.00</span> on Google Search, Meta clicks typically land 30 to 40% lower at <span class="mono-chip">$7.80 to $8.45</span>. Bidding beneath the 50-event weekly learning floor destroys nine out of ten optimistic spreadsheets before launch.
+          </p>
+          <blockquote class="editorial-quote">
+            “We control Outside the Door acquisition cost. What happens Inside the Room belongs to product onboarding.”
+          </blockquote>
+        </article>
+        <div class="route-panel">
+          <h3 class="route-title">System A: Ogilvy Press</h3>
+          <span class="route-status">Locked typography</span>
+          <p class="route-body">
+            Newsreader optical serif turns 3,000-word SaaS GTM teardowns into book-grade reading, anchored by Geist UI and JetBrains Mono receipts.
+          </p>
+          <div class="route-meta">
+            <div>Posters: Bricolage Grotesque 800</div>
+            <div>Blogs: Newsreader Serif</div>
+            <div>UI: Geist · Data: JetBrains Mono</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 12-SECOND VELVET ROPE QUALIFIER -->
+    <section id="qualifier" class="qualifier-band">
+      <div class="wrap qualifier-grid">
+        <div>
+          <h2 class="section-h2">Two doors. Pick the honest one.</h2>
+          <p class="section-sub">
+            We onboard 5 Studio teams per quarter publicly so senior strategists run your build. Route yourself in 12 seconds.
+          </p>
+
+          <div class="q-group">
+            <span class="q-label">What are you building?</span>
+            <div class="choice-row" data-group="type">
+              <button type="button" class="choice-btn" data-val="saas" aria-pressed="true">SaaS or AI</button>
+              <button type="button" class="choice-btn" data-val="agency" aria-pressed="false">Agency</button>
+              <button type="button" class="choice-btn" data-val="early" aria-pressed="false">Early builder</button>
+            </div>
+          </div>
+
+          <div class="q-group">
+            <span class="q-label">Monthly marketing readiness</span>
+            <div class="choice-row" data-group="budget">
+              <button type="button" class="choice-btn" data-val="scale" aria-pressed="true">₹3.5L+ build ready</button>
+              <button type="button" class="choice-btn" data-val="lean" aria-pressed="false">Under ₹1.5L/mo</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="route-panel" aria-live="polite">
+          <h3 class="route-title" id="route-title">Start with S1: 60-Day Distribution Infrastructure</h3>
+          <span class="route-status" id="route-door">Studio qualified</span>
+          <p class="route-body" id="route-body">
+            Before scaling paid media, we repair CAPI tracking, install your Eavesdrop Engine, ship your opening ad library, and deploy your AI SEO pipeline.
+          </p>
+          <div class="route-meta" id="route-meta">
+            <div>Timeline: 60 Days fixed build</div>
+            <div>India Q1 Rate: ₹3.5L (New) / ₹4.25L (Existing)</div>
+          </div>
+          <a class="btn btn-ink" id="route-cta" href="#burn-test">Run The Burn Test</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- THE BURN TEST (LIVE INTERACTIVE CALCULATOR) -->
+    <section id="burn-test" class="burn-band">
+      <div class="wrap">
+        <div class="burn-header">
+          <div>
+            <h2 class="burn-title">THE BURN <span class="nowrap">TEST<span class="red-square" aria-hidden="true"></span></span></h2>
+            <p class="burn-sub">
+              Meta CPC lands around 60 to 70% of category Search CPC, and ad algorithms need 50 weekly conversions to exit learning cleanly.
+            </p>
+          </div>
+          <div class="currency-toggle" role="group" aria-label="Currency">
+            <button type="button" class="curr-btn" data-curr="USD" aria-pressed="true">USD ($)</button>
+            <button type="button" class="curr-btn" data-curr="INR" aria-pressed="false">INR (₹)</button>
+          </div>
+        </div>
+
+        <div class="burn-grid">
+          <div class="burn-controls">
+            <div>
+              <div class="slider-head">
+                <label class="slider-name" for="cpc-input">Category Google Search CPC</label>
+                <span class="slider-val" id="cpc-out">$8.00</span>
+              </div>
+              <input id="cpc-input" type="range" min="1" max="25" step="0.5" value="8" />
+            </div>
+
+            <div>
+              <div class="slider-head">
+                <label class="slider-name" for="budget-input">Planned Monthly Media Budget</label>
+                <span class="slider-val" id="budget-out">$6,000</span>
+              </div>
+              <input id="budget-input" type="range" min="1000" max="30000" step="500" value="6000" />
+            </div>
+
+            <div>
+              <div class="slider-head">
+                <label class="slider-name" for="cvr-input">Landing Page Signup Rate</label>
+                <span class="slider-val" id="cvr-out">15%</span>
+              </div>
+              <input id="cvr-input" type="range" min="5" max="35" step="1" value="15" />
+            </div>
+          </div>
+
+          <div class="burn-readout" aria-live="polite">
+            <div>
+              <span class="burn-zone-tag zone-pass" id="zone-badge">Zone 2: 15-day learning pace</span>
+            </div>
+
+            <div class="burn-metrics">
+              <div>
+                <div class="bm-label">Est. Meta CPC (65% of Search)</div>
+                <div class="bm-num" id="meta-cpc">$5.20</div>
+              </div>
+              <div>
+                <div class="bm-label">Est. Cost Per Signup (CPS)</div>
+                <div class="bm-num" id="est-cps">$34.67</div>
+              </div>
+              <div>
+                <div class="bm-label">Projected Weekly Signups</div>
+                <div class="bm-num" id="weekly-signups">40 / wk</div>
+              </div>
+              <div>
+                <div class="bm-label">Outside-the-Door CAC Lift</div>
+                <div class="bm-num">-15% to -25%</div>
+              </div>
+            </div>
+
+            <p class="burn-verdict" id="burn-verdict">
+              We own acquisition cost (Outside the Door). Signup-to-paid activation (Inside the Room) depends on product onboarding.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UPGRADED CHROME-FREE CRANE CAMPAIGN PLATE -->
+    <section class="crane-band" aria-label="Agency craft obsession">
+      <div class="wrap crane-inner">
+        <div class="crane-copy">
+          <h2 class="hero-display">JUST ONE<br />SMALL <span class="nowrap">CHANGE<span class="red-square" aria-hidden="true"></span></span></h2>
+          <p class="section-sub">
+            Agency Creative Partner pods for teams that obsess over every frame, every cut, and every last two-pixel shift.
+          </p>
+        </div>
+      </div>
+      <img
+        class="crane-plate"
+        src="agency_crane_v3.jpg"
+        alt="A miniature yellow construction crane suspending a glossy alert-red square cube beside a tiny hardhat art director pinching two fingers"
+      />
+    </section>
+
+    <!-- UPGRADED DRAMATIC ALERT-RED LAB DOORWAY -->
+    <section class="doorway-band" aria-label="Lab doorway">
+      <img
+        class="doorway-plate"
+        src="lab_burglar_v3.jpg"
+        alt="An upside-down cat-burglar in white gloves dangling from a rope and stealing a giant 3D yellow question mark against an alert-red backdrop"
+      />
+      <div class="wrap doorway-inner">
+        <div class="doorway-copy">
+          <h2 class="doorway-title">LEAVE THE AD.<br />STEAL THE QUESTION.</h2>
+          <p class="doorway-sub">
+            Browse 5,405 real SaaS ads, 250+ ChatGPT sponsored cards, standalone agents, and our native Kinomat desktop studio.
+          </p>
+          <a class="btn btn-yellow" href="#lab">Enter You Are Noticed Lab</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAB MODE: WARM PAPER SWISS WORKBENCH PREVIEW -->
+    <section id="lab" class="lab-band">
+      <div class="wrap">
+        <div class="lab-topbar">
+          <img src="../logos/yan-lockup-lab.svg" alt="You Are Noticed Lab" />
+          <div class="filter-bar" role="tablist" aria-label="Filter Lab resources">
+            <button type="button" class="filter-tab" data-filter="all" aria-selected="true">All systems</button>
+            <button type="button" class="filter-tab" data-filter="free" aria-selected="false">Free vault</button>
+            <button type="button" class="filter-tab" data-filter="skills" aria-selected="false">Skills</button>
+            <button type="button" class="filter-tab" data-filter="kinomat" aria-selected="false">Kinomat</button>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <article class="lab-card" data-cat="free">
+            <div>
+              <h3 class="lab-card-title">ChatGPT &amp; SaaS Ad Library</h3>
+              <p class="lab-card-desc">
+                5,405 real SaaS ads and 250+ ChatGPT sponsored cards. Preview 10 live; enter email for full access.
+              </p>
+              <div class="lab-meta">Free vault (L0)</div>
+            </div>
+            <div class="lab-card-foot">
+              <span class="lab-price">Free</span>
+              <a class="lab-link" href="#lab">Open vault</a>
+            </div>
+          </article>
+
+          <article class="lab-card" data-cat="skills">
+            <div>
+              <h3 class="lab-card-title">2,006 Paid Ads Leak Rules</h3>
+              <p class="lab-card-desc">
+                993 diagnostic rules for Meta, Search, and LinkedIn pacing leaks. Drop straight into Claude or Cursor.
+              </p>
+              <div class="lab-meta">Agent rules (L1.2)</div>
+            </div>
+            <div class="lab-card-foot">
+              <span class="lab-price">₹1,999 / $39</span>
+              <a class="lab-link" href="#lab">Inspect rules</a>
+            </div>
+          </article>
+
+          <article class="lab-card" data-cat="kinomat">
+            <div>
+              <h3 class="lab-card-title">Kinomat Activation Key</h3>
+              <p class="lab-card-desc">
+                100% native desktop app only (no cloud). Records live web apps at 2x retina with 8 built-in skills.
+              </p>
+              <div class="lab-meta">Desktop license (L2.1)</div>
+            </div>
+            <div class="lab-card-foot">
+              <span class="lab-price">₹39,000 / $499</span>
+              <a class="lab-link" href="#lab">Brand key</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER MAST -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <img src="../logos/yan-wordmark-dark.svg" alt="You Are Noticed" />
+      <p class="footer-note">Design Language v3.2 locked showcase for Studio, Lab, and Editorial Journal</p>
+    </div>
+  </footer>
+
+  <script>
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const eyeBadge = document.getElementById('live-monster-eye');
+    const eyePupil = document.getElementById('monster-pupil');
+    if (!prefersReduced && eyeBadge && eyePupil) {
+      window.addEventListener('pointermove', (e) => {
+        const rect = eyeBadge.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = e.clientX - cx;
+        const dy = e.clientY - cy;
+        const angle = Math.atan2(dy, dx);
+        const dist = Math.min(7, Math.hypot(dx, dy) / 40);
+        eyePupil.style.transform = 'translate(' + (Math.cos(angle) * dist).toFixed(2) + 'px, ' + (Math.sin(angle) * dist).toFixed(2) + 'px)';
+      }, { passive: true });
+    }
+
+    const state = { type: 'saas', budget: 'scale' };
+    const routeDoor = document.getElementById('route-door');
+    const routeTitle = document.getElementById('route-title');
+    const routeBody = document.getElementById('route-body');
+    const routeMeta = document.getElementById('route-meta');
+    const routeCta = document.getElementById('route-cta');
+
+    function updateRoute() {
+      if (state.type === 'agency') {
+        routeDoor.textContent = 'Agency Partner and Kinomat track';
+        routeTitle.textContent = 'Equip your editors or plug in our creative pod';
+        routeBody.textContent = 'Install Kinomat (Agency Multi-Account Key) for automated client videos, or partner with our Studio team on flagship AI ad films.';
+        routeMeta.innerHTML = '<div>Kinomat Agency Key: ₹75,000 / $999 one-time</div><div>Agency Creative Partner: ₹1.1L / $2,000 per month</div>';
+        routeCta.textContent = 'Inspect Kinomat and Lab';
+        routeCta.href = '#lab';
+      } else if (state.type === 'early' || state.budget === 'lean') {
+        routeDoor.textContent = 'Route to lab.youarenoticed.com';
+        routeTitle.textContent = 'Skip retainers for now. Install Lab systems.';
+        routeBody.textContent = 'Hiring an agency before reaching your ad learning floor burns cash. Start with our free 520 GTM breakdowns, Ad Library, and standalone agents.';
+        routeMeta.innerHTML = '<div>Free Vault: 5,405 Ads and 520 GTM Studies</div><div>Standalone Agents: ₹299 to ₹4,999 one-time</div>';
+        routeCta.textContent = 'Open You Are Noticed Lab';
+        routeCta.href = '#lab';
+      } else {
+        routeDoor.textContent = 'Studio qualified';
+        routeTitle.textContent = 'Start with S1: 60-Day Distribution Infrastructure';
+        routeBody.textContent = 'Before scaling paid media, we repair CAPI tracking, install your Eavesdrop Engine, ship your opening ad library, and deploy your AI SEO pipeline.';
+        routeMeta.innerHTML = '<div>Timeline: 60 Days fixed build</div><div>India Q1 Rate: ₹3.5L (New) / ₹4.25L (Existing)</div>';
+        routeCta.textContent = 'Run The Burn Test';
+        routeCta.href = '#burn-test';
+      }
+    }
+
+    document.querySelectorAll('.choice-row').forEach((row) => {
+      const group = row.dataset.group;
+      row.querySelectorAll('.choice-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          row.querySelectorAll('.choice-btn').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+          state[group] = btn.dataset.val;
+          updateRoute();
+        });
+      });
+    });
+
+    let curr = 'USD';
+    const FX = 85;
+    const cpcInput = document.getElementById('cpc-input');
+    const budgetInput = document.getElementById('budget-input');
+    const cvrInput = document.getElementById('cvr-input');
+
+    function fmtMoney(usdVal, decimals = 0) {
+      const val = curr === 'INR' ? usdVal * FX : usdVal;
+      const sym = curr === 'INR' ? '₹' : '$';
+      return sym + val.toLocaleString(curr === 'INR' ? 'en-IN' : 'en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      });
+    }
+
+    function updateBurnTest() {
+      const searchCpc = parseFloat(cpcInput.value);
+      const monthlyBudget = parseFloat(budgetInput.value);
+      const cvr = parseFloat(cvrInput.value) / 100;
+      const metaCpc = searchCpc * 0.65;
+      const estCps = metaCpc / cvr;
+      const weeklySignups = Math.round((monthlyBudget / 4.33) / estCps);
+
+      document.getElementById('cpc-out').textContent = fmtMoney(searchCpc, curr === 'USD' ? 2 : 0);
+      document.getElementById('budget-out').textContent = fmtMoney(monthlyBudget, 0);
+      document.getElementById('cvr-out').textContent = Math.round(cvr * 100) + '%';
+      document.getElementById('meta-cpc').textContent = fmtMoney(metaCpc, curr === 'USD' ? 2 : 0);
+      document.getElementById('est-cps').textContent = fmtMoney(estCps, curr === 'USD' ? 2 : 0);
+      document.getElementById('weekly-signups').textContent = weeklySignups + ' / wk';
+
+      const badge = document.getElementById('zone-badge');
+      const verdict = document.getElementById('burn-verdict');
+      if (weeklySignups < 25) {
+        badge.textContent = 'Zone 1: under learning floor (route to Lab)';
+        badge.className = 'burn-zone-tag zone-warn';
+        verdict.textContent = 'At ' + weeklySignups + ' projected weekly signups, Meta cannot exit learning cleanly. Start with Lab SEO, directory agents, and organic clips first.';
+      } else if (weeklySignups < 50) {
+        badge.textContent = 'Zone 2: 15-day learning pace';
+        badge.className = 'burn-zone-tag zone-pass';
+        verdict.textContent = 'Viable for Studio S1, with 15+ days needed to exit learning. Creative velocity and landing-page conversion drive the 15 to 25% acquisition CAC drop.';
+      } else {
+        badge.textContent = 'Zone 3: 7-day scale velocity ready';
+        badge.className = 'burn-zone-tag zone-pass';
+        verdict.textContent = 'Strong volume (' + weeklySignups + ' signups per week clears the 50-event threshold). Ready for S1 Infrastructure, S2 Launch Push, and S3 Growth Pod.';
+      }
+    }
+
+    document.querySelectorAll('.curr-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.curr-btn').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+        curr = btn.dataset.curr;
+        updateBurnTest();
+      });
+    });
+
+    [cpcInput, budgetInput, cvrInput].forEach((el) => el.addEventListener('input', updateBurnTest));
+    updateBurnTest();
+
+    document.querySelectorAll('.filter-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach((t) => t.setAttribute('aria-selected', 'false'));
+        tab.setAttribute('aria-selected', 'true');
+        const filter = tab.dataset.filter;
+        document.querySelectorAll('.lab-card').forEach((card) => {
+          card.hidden = filter !== 'all' && card.dataset.cat !== filter;
+        });
+      });
+    });
+  </script>
+</body>
+</html>

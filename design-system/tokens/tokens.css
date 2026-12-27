@@ -1,0 +1,115 @@
+/* Hallmark · You Are Noticed Design Language v3.2 (LOCKED) — Creative Rebellion × Ogilvy Press */
+/* Critique: Peeping Cyclops Monster-Eye identity + Locked System A+ typography (Bricolage Grotesque posters, Newsreader optical-serif blogs, Geist Swiss UI, JetBrains Mono data receipts). */
+
+:root {
+  /* Core Brand Palette (Exact 5-Color Disciplined System) */
+  --yan-ink: #080808;
+  --yan-ink-elevated: #141417;
+  --yan-paper: #F6F4EF;
+  --yan-white: #FFFFFF;
+  --yan-yellow: #FFD400;
+  --yan-red: #EF001D;
+
+  /* Semantic Text & Border Tokens */
+  --yan-text-primary: #080808;
+  --yan-text-secondary: #4A4A52;
+  --yan-text-on-ink: #F6F4EF;
+  --yan-text-muted-on-ink: #B4B4BC;
+  --yan-border-light: #DFDBD2;
+  --yan-border-strong: #080808;
+  --yan-border-dark: #2A2A30;
+
+  /* Functional Feedback Tokens (Strictly Data/Status) */
+  --yan-pass: #0E8A4E;
+  --yan-pass-bg: #E7F7EE;
+  --yan-fail: #EF001D;
+  --yan-fail-bg: #FDECEE;
+
+  /* Locked Typography Stack — System A+: Ogilvy Press × Bricolage (100% Google Fonts / SIL OFL) */
+  --font-campaign: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-editorial: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-heading: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Type Scale */
+  --text-campaign: clamp(3.1rem, 6vw, 5.2rem);
+  --text-h1: clamp(2.3rem, 4.2vw, 3.55rem);
+  --text-h2: clamp(1.75rem, 2.9vw, 2.4rem);
+  --text-h3: clamp(1.18rem, 1.5vw, 1.38rem);
+  --text-blog-h1: clamp(2.1rem, 3.6vw, 3rem);
+  --text-blog-body: 1.2rem;
+  --text-body-lg: 1.125rem;
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+
+  /* Spacing & Container (Strict 4px Scale) */
+  --container-max: 1360px;
+  --container-reading: 66ch;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --space-9: 104px;
+
+  /* Radii & Elevation */
+  --radius-sharp: 4px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-pill: 999px;
+  --focus-ring: 0 0 0 3px var(--yan-yellow), 0 0 0 5px var(--yan-ink);
+
+  /* Motion (Exponential Ease-Out, Single Authored Moment + Interactive Eye Track) */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 160ms;
+  --dur-base: 280ms;
+  --dur-hero: 520ms;
+}
+
+html, body {
+  overflow-x: clip;
+  background-color: var(--yan-white);
+  color: var(--yan-text-primary);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Long-Form Ogilvy Editorial Prose Utility */
+.yan-prose {
+  font-family: var(--font-editorial);
+  font-size: var(--text-blog-body);
+  line-height: 1.74;
+  max-width: var(--container-reading);
+  font-optical-sizing: auto;
+}
+
+::selection {
+  background: var(--yan-yellow);
+  color: var(--yan-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--yan-yellow);
+  outline-offset: 2px;
+}
+
+:disabled,
+[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

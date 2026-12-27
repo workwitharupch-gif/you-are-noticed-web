@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You Are Noticed — Interactive Typography Lab (Hero + Blog + Lab + Data)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Geist:wght@400;500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #080808;
+      --ink-2: #141418;
+      --white: #FFFFFF;
+      --paper: #F6F4EF;
+      --yellow: #FFD400;
+      --red: #EF001D;
+      --muted: #4E4E58;
+      --muted-dark: #B0B0BC;
+      --line: #DFDBD2;
+      --line-dark: #2A2A32;
+
+      /* Active Theme Variables (Swapped live by tabs or URL ?system=A|B|C|D) */
+      --t-display: 'Space Grotesk', sans-serif;
+      --t-display-weight: 700;
+      --t-display-track: -0.04em;
+      --t-display-lh: 0.96;
+
+      --t-head: 'Space Grotesk', sans-serif;
+      --t-head-weight: 700;
+      --t-head-track: -0.03em;
+
+      --t-blog-title: 'Space Grotesk', sans-serif;
+      --t-blog-title-weight: 700;
+      --t-blog-body: 'IBM Plex Sans', sans-serif;
+      --t-blog-size: 18px;
+      --t-blog-lh: 1.72;
+
+      --t-ui: 'Geist', sans-serif;
+      --t-mono: 'JetBrains Mono', monospace;
+    }
+
+    /* System A: New-Age Ogilvy Press (Anton Poster + Newsreader Editorial Blog + Geist UI + JetBrains Mono) */
+    [data-system="A"] {
+      --t-display: 'Anton', sans-serif;
+      --t-display-weight: 400;
+      --t-display-track: -0.01em;
+      --t-display-lh: 0.92;
+      --t-head: 'Geist', sans-serif;
+      --t-head-weight: 800;
+      --t-head-track: -0.035em;
+      --t-blog-title: 'Newsreader', Georgia, serif;
+      --t-blog-title-weight: 600;
+      --t-blog-body: 'Newsreader', Georgia, serif;
+      --t-blog-size: 19.5px;
+      --t-blog-lh: 1.74;
+      --t-ui: 'Geist', sans-serif;
+    }
+
+    /* System B: Swiss Engineering House (Space Grotesk + IBM Plex Sans + JetBrains Mono — ONLY 3 FONTS!) */
+    [data-system="B"] {
+      --t-display: 'Space Grotesk', sans-serif;
+      --t-display-weight: 700;
+      --t-display-track: -0.045em;
+      --t-display-lh: 0.95;
+      --t-head: 'Space Grotesk', sans-serif;
+      --t-head-weight: 700;
+      --t-head-track: -0.035em;
+      --t-blog-title: 'Space Grotesk', sans-serif;
+      --t-blog-title-weight: 700;
+      --t-blog-body: 'IBM Plex Sans', sans-serif;
+      --t-blog-size: 17.5px;
+      --t-blog-lh: 1.72;
+      --t-ui: 'IBM Plex Sans', sans-serif;
+    }
+
+    /* System C: Indie Foundry Rebel (Clash Display + Satoshi + JetBrains Mono — ONLY 3 FONTS!) */
+    [data-system="C"] {
+      --t-display: 'Clash Display', sans-serif;
+      --t-display-weight: 700;
+      --t-display-track: -0.025em;
+      --t-display-lh: 0.95;
+      --t-head: 'Clash Display', sans-serif;
+      --t-head-weight: 600;
+      --t-head-track: -0.02em;
+      --t-blog-title: 'Clash Display', sans-serif;
+      --t-blog-title-weight: 600;
+      --t-blog-body: 'Satoshi', sans-serif;
+      --t-blog-size: 17.5px;
+      --t-blog-lh: 1.72;
+      --t-ui: 'Satoshi', sans-serif;
+    }
+
+    /* System D: Creative Lab Rebel (Bricolage Grotesque + IBM Plex Sans + JetBrains Mono — ONLY 3 FONTS!) */
+    [data-system="D"] {
+      --t-display: 'Bricolage Grotesque', sans-serif;
+      --t-display-weight: 800;
+      --t-display-track: -0.035em;
+      --t-display-lh: 0.95;
+      --t-head: 'Bricolage Grotesque', sans-serif;
+      --t-head-weight: 800;
+      --t-head-track: -0.03em;
+      --t-blog-title: 'Bricolage Grotesque', sans-serif;
+      --t-blog-title-weight: 800;
+      --t-blog-body: 'IBM Plex Sans', sans-serif;
+      --t-blog-size: 17.5px;
+      --t-blog-lh: 1.72;
+      --t-ui: 'IBM Plex Sans', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      overflow-x: clip;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--t-ui);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Switcher Bar */
+    .switcher-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--ink);
+      color: var(--white);
+      border-bottom: 2px solid var(--yellow);
+      padding: 14px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .sw-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .sw-left img {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+    }
+    .sw-title {
+      font-family: var(--t-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--yellow);
+    }
+    .sw-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sw-btn {
+      padding: 9px 16px;
+      border-radius: 7px;
+      border: 1px solid var(--line-dark);
+      background: var(--ink-2);
+      color: var(--muted-dark);
+      font-family: var(--t-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sw-btn[aria-pressed="true"] {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: var(--ink);
+    }
+
+    .wrap {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 36px 32px 72px;
+      display: grid;
+      gap: 28px;
+    }
+
+    /* System Spec Banner */
+    .spec-banner {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: 1.2fr 1.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .spec-name {
+      margin: 0 0 6px;
+      font-family: var(--t-head);
+      font-weight: var(--t-head-weight);
+      letter-spacing: var(--t-head-track);
+      font-size: 28px;
+      line-height: 1.1;
+    }
+    .spec-vibe {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    .spec-roles {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .role-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .role-k {
+      font-family: var(--t-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .role-v {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .red-sq {
+      display: inline-block;
+      width: 0.2em;
+      height: 0.2em;
+      background: var(--red);
+      margin-left: 0.06em;
+      vertical-align: baseline;
+    }
+
+    /* Row 1: Studio Hero + Social/Deck Thumbnail */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 24px;
+    }
+    .hero-preview {
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 36px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .hero-head {
+      margin: 0;
+      font-family: var(--t-display);
+      font-weight: var(--t-display-weight);
+      letter-spacing: var(--t-display-track);
+      line-height: var(--t-display-lh);
+      font-size: 72px;
+      color: var(--ink);
+    }
+    .hero-q {
+      margin: 14px 0 0;
+      font-family: var(--t-head);
+      font-weight: var(--t-head-weight);
+      letter-spacing: var(--t-head-track);
+      font-size: 26px;
+      color: var(--ink);
+    }
+    .hero-cta-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .btn-ink {
+      background: var(--ink);
+      color: var(--white);
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-family: var(--t-ui);
+      font-weight: 700;
+      font-size: 14px;
+      border: 2px solid var(--ink);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-family: var(--t-ui);
+      font-weight: 700;
+      font-size: 14px;
+      border: 2px solid var(--ink);
+    }
+
+    .thumb-preview {
+      background: var(--ink);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .thumb-tag {
+      font-family: var(--t-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--yellow);
+    }
+    .thumb-title {
+      margin: 14px 0;
+      font-family: var(--t-display);
+      font-weight: var(--t-display-weight);
+      letter-spacing: var(--t-display-track);
+      line-height: 0.98;
+      font-size: 46px;
+      color: var(--white);
+    }
+    .thumb-stat {
+      font-family: var(--t-mono);
+      font-size: 14px;
+      color: var(--yellow);
+      border-top: 1px solid var(--line-dark);
+      padding-top: 14px;
+    }
+
+    /* Row 2: REAL LONG-FORM OGILVY BLOG ARTICLE + LAB/DATA SIDEBAR */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .blog-article {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 44px 52px;
+    }
+    .blog-meta {
+      font-family: var(--t-mono);
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: flex;
+      gap: 18px;
+    }
+    .blog-h1 {
+      margin: 0 0 16px;
+      font-family: var(--t-blog-title);
+      font-weight: var(--t-blog-title-weight);
+      letter-spacing: -0.025em;
+      font-size: 40px;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+    .blog-dek {
+      margin: 0 0 26px;
+      font-family: var(--t-ui);
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--muted);
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .blog-prose {
+      font-family: var(--t-blog-body);
+      font-size: var(--t-blog-size);
+      line-height: var(--t-blog-lh);
+      color: #16161A;
+      max-width: 66ch;
+    }
+    .blog-prose p {
+      margin: 0 0 18px;
+    }
+    .blog-prose h2 {
+      margin: 28px 0 12px;
+      font-family: var(--t-head);
+      font-weight: var(--t-head-weight);
+      letter-spacing: var(--t-head-track);
+      font-size: 24px;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .inline-code {
+      font-family: var(--t-mono);
+      font-size: 0.85em;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 2px 7px;
+      border-radius: 5px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .pull-quote {
+      margin: 24px 0;
+      padding: 18px 24px;
+      background: var(--paper);
+      border-left: 4px solid var(--ink);
+      font-family: var(--t-blog-title);
+      font-style: italic;
+      font-size: 22px;
+      line-height: 1.42;
+      color: var(--ink);
+    }
+
+    /* Right Column: Burn Test Receipt + Lab Card */
+    .side-stack {
+      display: grid;
+      gap: 20px;
+    }
+    .receipt-card {
+      background: var(--ink);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .receipt-title {
+      margin: 0 0 14px;
+      font-family: var(--t-head);
+      font-weight: var(--t-head-weight);
+      font-size: 20px;
+      color: var(--yellow);
+    }
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line-dark);
+      font-size: 13.5px;
+    }
+    .receipt-row .k { color: var(--muted-dark); font-family: var(--t-ui); }
+    .receipt-row .v { font-family: var(--t-mono); font-weight: 700; color: var(--white); }
+
+    .lab-sample {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .lab-sample h3 {
+      margin: 0 0 8px;
+      font-family: var(--t-head);
+      font-weight: var(--t-head-weight);
+      letter-spacing: var(--t-head-track);
+      font-size: 21px;
+    }
+    .lab-sample p {
+      margin: 0 0 16px;
+      font-family: var(--t-ui);
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .lab-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-family: var(--t-mono);
+      font-weight: 700;
+    }
+
+    @media (max-width: 960px) {
+      .spec-banner, .stage-grid, .blog-grid { grid-template-columns: 1fr; }
+      .spec-roles { grid-template-columns: 1fr 1fr; }
+      .blog-article { padding: 28px 24px; }
+    }
+  </style>
+</head>
+<body data-system="B">
+
+  <div class="switcher-bar">
+    <div class="sw-left">
+      <img src="logos/yan-mark-color.svg" alt="Peeping Cyclops" />
+      <span class="sw-title">TYPOGRAPHY LAB · CLICK TO COMPARE LIVE</span>
+    </div>
+    <div class="sw-tabs" role="group" aria-label="Typography systems">
+      <button type="button" class="sw-btn" data-set="A" aria-pressed="false">A · Ogilvy Press (Newsreader + Geist + JetBrains)</button>
+      <button type="button" class="sw-btn" data-set="B" aria-pressed="true">B · Swiss Engineering (Space Grotesk + IBM Plex + JetBrains)</button>
+      <button type="button" class="sw-btn" data-set="C" aria-pressed="false">C · Indie Foundry (Clash Display + Satoshi + JetBrains)</button>
+      <button type="button" class="sw-btn" data-set="D" aria-pressed="false">D · Creative Rebel (Bricolage + IBM Plex + JetBrains)</button>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <!-- Active System Spec Banner -->
+    <section class="spec-banner">
+      <div>
+        <h1 class="spec-name" id="sys-name">System B: The Swiss Engineering House</h1>
+        <p class="spec-vibe" id="sys-vibe">JetBrains × Teenage Engineering × Linear. Only 3 fonts total — Space Grotesk shares JetBrains Mono's angular technical DNA while IBM Plex Sans glides effortlessly across 3,000-word SaaS teardowns.</p>
+      </div>
+      <div class="spec-roles">
+        <div class="role-box">
+          <div class="role-k">HERO &amp; POSTERS</div>
+          <div class="role-v" id="r-disp">Space Grotesk 700</div>
+        </div>
+        <div class="role-box">
+          <div class="role-k">BLOG READING</div>
+          <div class="role-v" id="r-blog">IBM Plex Sans</div>
+        </div>
+        <div class="role-box">
+          <div class="role-k">UI &amp; BUTTONS</div>
+          <div class="role-v" id="r-ui">IBM Plex Sans</div>
+        </div>
+        <div class="role-box">
+          <div class="role-k">DATA &amp; RECEIPTS</div>
+          <div class="role-v">JetBrains Mono</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 1: Studio Hero + YouTube/Deck Card -->
+    <section class="stage-grid">
+      <div class="hero-preview">
+        <div>
+          <div class="hero-head">YOU ARE<br />NOTICED<span class="red-sq"></span></div>
+          <p class="hero-q">Do we still need to explain it?</p>
+        </div>
+        <div class="hero-cta-row">
+          <span class="btn-ink">See if Studio fits</span>
+          <span class="btn-ghost">Browse Free Lab</span>
+        </div>
+      </div>
+
+      <div class="thumb-preview">
+        <span class="thumb-tag">YOUTUBE THUMBNAIL / DECK SLIDE</span>
+        <div class="thumb-title">WHY 83% OF SAAS ADS BURN CASH<span class="red-sq"></span></div>
+        <div class="thumb-stat">5,405 REAL ADS · 250+ CHATGPT CARDS</div>
+      </div>
+    </section>
+
+    <!-- Row 2: Real Long-Form Blog Teardown + Data Sidebar -->
+    <section class="blog-grid">
+      <article class="blog-article">
+        <div class="blog-meta">
+          <span>GTM AUTOPSY #042</span>
+          <span>11 MIN READ</span>
+          <span>VERIFIED SYSTEM DATA</span>
+        </div>
+        <h1 class="blog-h1">Why Meta Ads Fail for Indian SaaS Founders (And the Math That Fixes Them)</h1>
+        <p class="blog-dek">
+          Most founders blame the algorithm when acquisition stalls. Our teardown of 5,405 real software creatives shows the leak happens two steps earlier: bidding beneath the 50-event learning floor with feature-list ads nobody stops scrolling for.
+        </p>
+
+        <div class="blog-prose">
+          <p>
+            When you compete in a software category where Google Search clicks cost <span class="inline-code">$13.00</span>, Meta clicks typically land 30% to 40% lower—roughly <span class="inline-code">$7.80–$8.45</span> per click. That single ratio destroys nine out of ten optimistic agency spreadsheets before the first campaign even launches.
+          </p>
+
+          <h2>The Door vs. The Room</h2>
+          <p>
+            Here is the uncomfortable truth most performance agencies hide during sales calls: creative and paid media control everything <strong>Outside the Door</strong>—who pauses, who clicks, and what you pay per signup. Pushing a dull 5% landing page toward an 18–25% hook ceiling realistically trims acquisition CAC by <span class="inline-code">15% to 25%</span>.
+          </p>
+
+          <blockquote class="pull-quote">
+            "You cannot train Meta's algorithm on a $50/day budget in a $13 CPC market. Math always beats optimism."
+          </blockquote>
+
+          <p>
+            What happens <strong>Inside the Room</strong>—turning free signups into paid annual seats—belongs to product activation and onboarding. That is why every Studio engagement starts with a 60-day distribution infrastructure build instead of burning media cash on Day 1.
+          </p>
+        </div>
+      </article>
+
+      <aside class="side-stack">
+        <div class="receipt-card">
+          <h3 class="receipt-title">THE BURN TEST RECEIPT</h3>
+          <div class="receipt-row"><span class="k">Google Search CPC</span><span class="v">$13.00</span></div>
+          <div class="receipt-row"><span class="k">Est. Meta CPC (65%)</span><span class="v">$8.45</span></div>
+          <div class="receipt-row"><span class="k">Target Signup Rate</span><span class="v">20%</span></div>
+          <div class="receipt-row"><span class="k">Est. Cost Per Signup</span><span class="v">$42.25</span></div>
+          <div class="receipt-row" style="border:0;"><span class="k">Weekly Learning Floor</span><span class="v" style="color:var(--yellow);">50 evt / wk</span></div>
+        </div>
+
+        <div class="lab-sample">
+          <h3>Kinomat Activation Key</h3>
+          <p>
+            100% native desktop video studio (no cloud). Auto-records your live web app at 2× retina and ships with 8 built-in editing skills.
+          </p>
+          <div class="lab-foot">
+            <span>₹39,000 / $499</span>
+            <span style="border-bottom:2px solid var(--ink);">Buy key</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    const META = {
+      A: {
+        name: 'System A: The New-Age Ogilvy Press',
+        vibe: 'Stripe Press × Ogilvy Print × Vercel. Monumental Anton posters hit hard above the fold, then Newsreader optical serif turns 3,000-word SaaS GTM teardowns into book-grade luxury reading paired with Geist UI and JetBrains Mono receipts.',
+        disp: 'Anton 400 (Poster)',
+        blog: 'Newsreader Serif',
+        ui: 'Geist Sans'
+      },
+      B: {
+        name: 'System B: The Swiss Engineering House',
+        vibe: 'JetBrains × Teenage Engineering × Linear. Strictly 3 fonts total — Space Grotesk shares JetBrains Mono’s crisp angular geometry while IBM Plex Sans delivers razor-sharp technical authority across long-form blogs and Lab dashboards.',
+        disp: 'Space Grotesk 700',
+        blog: 'IBM Plex Sans',
+        ui: 'IBM Plex Sans'
+      },
+      C: {
+        name: 'System C: The Indie Foundry Rebel',
+        vibe: 'Pentagram × Studio Dumbar × Substack Elite. Strictly 3 fonts total — Indian Type Foundry’s Clash Display brings unmistakable custom-studio swagger while Satoshi makes long blogs and pricing cards effortless to read.',
+        disp: 'Clash Display 700',
+        blog: 'Satoshi',
+        ui: 'Satoshi'
+      },
+      D: {
+        name: 'System D: The Creative Lab Rebel',
+        vibe: 'The Verge × Mother London × IBM Design. Strictly 3 fonts total — quirky, expressive Bricolage Grotesque gives headlines real monster-eye personality while IBM Plex Sans + JetBrains Mono anchor deep technical blogs.',
+        disp: 'Bricolage Grotesque 800',
+        blog: 'IBM Plex Sans',
+        ui: 'IBM Plex Sans'
+      }
+    };
+
+    function setSystem(key) {
+      if (!META[key]) key = 'B';
+      document.body.setAttribute('data-system', key);
+      document.getElementById('sys-name').textContent = META[key].name;
+      document.getElementById('sys-vibe').textContent = META[key].vibe;
+      document.getElementById('r-disp').textContent = META[key].disp;
+      document.getElementById('r-blog').textContent = META[key].blog;
+      document.getElementById('r-ui').textContent = META[key].ui;
+      document.querySelectorAll('.sw-btn').forEach((b) => {
+        b.setAttribute('aria-pressed', b.dataset.set === key ? 'true' : 'false');
+      });
+    }
+
+    document.querySelectorAll('.sw-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setSystem(btn.dataset.set));
+    });
+
+    const q = new URLSearchParams(window.location.search).get('system');
+    if (q) setSystem(q.toUpperCase());
+  </script>
+</body>
+</html>

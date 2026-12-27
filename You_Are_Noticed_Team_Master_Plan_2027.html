@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>You Are Noticed — 2027 Master Strategy, Offer Playbook &amp; Design Language Hub (v3.2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Geist:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #080808;
+    --ink-soft: #141416;
+    --ink-card: #1A1A1E;
+    --paper: #F6F4EF;
+    --white: #FFFFFF;
+    --yellow: #FFD400;
+    --red: #EF001D;
+    --muted: #64646D;
+    --muted-light: #A1A1AA;
+    --border: #E3DFD6;
+    --border-dark: #2B2B31;
+    --green: #0E8A4E;
+    --green-bg: #E7F7EE;
+    --amber-bg: #FFF8D6;
+    --red-bg: #FDECEE;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, .hero h1 {
+    font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.035em;
+  }
+  h2, h3, h4, .brand-font {
+    font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.03em;
+  }
+  .mono-font, code {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  .editorial-serif {
+    font-family: 'Newsreader', Georgia, serif;
+  }
+
+  /* Design System Hub Styles */
+  .asset-btn-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .asset-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-family: 'Geist', sans-serif;
+    font-weight: 700;
+    font-size: 13.5px;
+    text-decoration: none;
+    border: 2px solid var(--ink);
+    transition: transform 0.15s, background 0.15s, color 0.15s;
+  }
+  .asset-btn:hover { transform: translateY(-1px); }
+  .asset-btn.primary { background: var(--ink); color: var(--yellow); }
+  .asset-btn.yellow { background: var(--yellow); color: var(--ink); }
+  .asset-btn.outline { background: var(--white); color: var(--ink); }
+
+  .swatch-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0 24px;
+  }
+  .sw-chip {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--white);
+  }
+  .sw-color { height: 66px; }
+  .sw-meta { padding: 10px 12px; font-size: 12px; }
+  .sw-meta strong { display: block; font-size: 13px; }
+  .sw-meta code { font-size: 11.5px; color: var(--muted); }
+
+  .logo-showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin: 16px 0 24px;
+  }
+  .logo-box {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .logo-box.dark { background: var(--ink); color: var(--white); border-color: var(--border-dark); }
+  .logo-box.yellow { background: var(--yellow); color: var(--ink); border: 2px solid var(--ink); }
+  .logo-stage {
+    min-height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+  .logo-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(128,128,128,0.22);
+  }
+  .logo-links a { color: inherit; text-decoration: underline; }
+
+  .plates-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 16px;
+  }
+  .plate-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .plate-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid var(--border);
+  }
+  @media (max-width: 720px) {
+    .plates-grid { grid-template-columns: 1fr; }
+  }
+  .plate-card .p-info { padding: 14px 16px; }
+  .plate-card h4 { font-size: 14.5px; margin-bottom: 4px; }
+  .plate-card p { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+  .plate-card a { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; color: var(--ink); }
+
+  @media (max-width: 720px) {
+    .swatch-strip { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Top Sticky Nav */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8, 8, 8, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-dark);
+    padding: 12px 24px;
+  }
+  .topbar-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .logo-lockup {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .logo-badge {
+    background: var(--yellow);
+    color: var(--ink);
+    font-family: 'Sora', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    box-shadow: 2px 2px 0 var(--red);
+  }
+  .logo-text {
+    color: var(--white);
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .logo-sub {
+    color: var(--muted-light);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-left: 6px;
+    padding-left: 10px;
+    border-left: 1px solid #333;
+  }
+  .nav-links {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .nav-links a {
+    color: #D4D4D8;
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-links a:hover {
+    background: #232329;
+    color: var(--yellow);
+  }
+  .currency-toggle {
+    display: inline-flex;
+    background: #1C1C21;
+    border: 1px solid #303038;
+    border-radius: 8px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .currency-toggle button {
+    border: none;
+    background: transparent;
+    color: #A1A1AA;
+    font-family: 'Inter', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .currency-toggle button.active {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--ink);
+    color: var(--white);
+    padding: 64px 24px 56px;
+    border-bottom: 4px solid var(--yellow);
+  }
+  .hero-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--yellow);
+    margin-bottom: 16px;
+  }
+  .eyebrow .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--red);
+    display: inline-block;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.08;
+    max-width: 920px;
+    margin-bottom: 18px;
+  }
+  .hero h1 span.accent { color: var(--yellow); }
+  .hero-lead {
+    font-size: 18px;
+    color: #D4D4D8;
+    max-width: 780px;
+    margin-bottom: 32px;
+  }
+  .hero-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .kpi-card {
+    background: var(--ink-card);
+    border: 1px solid var(--border-dark);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--muted-light);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .kpi-val {
+    font-family: 'Sora', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--yellow);
+    margin-bottom: 4px;
+  }
+  .kpi-sub {
+    font-size: 12.5px;
+    color: #C4C4CC;
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+  }
+  section {
+    margin-bottom: 68px;
+    scroll-margin-top: 84px;
+  }
+  .sec-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 14px;
+    margin-bottom: 28px;
+  }
+  .sec-num {
+    font-family: 'Sora', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 4px;
+  }
+  .sec-header h2 {
+    font-size: clamp(24px, 3vw, 32px);
+    color: var(--ink);
+    line-height: 1.15;
+  }
+  .sec-desc {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 520px;
+  }
+
+  /* Cards & Grids */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+  }
+  .card-dark {
+    background: var(--ink);
+    color: var(--white);
+    border: 1px solid var(--border-dark);
+    border-radius: 14px;
+    padding: 26px;
+  }
+  .card h3, .card-dark h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+  .card-dark h3 { color: var(--yellow); }
+  .card-dark p, .card-dark li { color: #D4D4D8; }
+
+  .pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .pill-ink { background: var(--ink); color: var(--yellow); }
+  .pill-red { background: var(--red); color: var(--white); }
+  .pill-green { background: var(--green-bg); color: var(--green); }
+  .pill-soft { background: #EDEAE2; color: var(--ink); }
+
+  /* Callout Boxes */
+  .callout {
+    border-left: 4px solid var(--red);
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    border-radius: 0 12px 12px 0;
+    padding: 18px 22px;
+    margin: 20px 0;
+  }
+  .callout.dark-callout {
+    background: var(--ink);
+    color: var(--white);
+    border-color: var(--border-dark);
+    border-left: 4px solid var(--yellow);
+  }
+  .callout strong { color: var(--ink); }
+  .callout.dark-callout strong { color: var(--yellow); }
+  .callout.dark-callout p { color: #E4E4E7; }
+
+  /* Lists */
+  ul.clean {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  ul.clean li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 14px;
+  }
+  ul.clean li::before {
+    content: "▪";
+    position: absolute;
+    left: 0;
+    color: var(--red);
+    font-weight: 700;
+  }
+  .card-dark ul.clean li::before { color: var(--yellow); }
+
+  /* Tables */
+  .table-wrap {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow-x: auto;
+    margin: 18px 0 24px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    text-align: left;
+  }
+  thead th {
+    background: var(--ink);
+    color: var(--white);
+    font-family: 'Sora', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 13px 14px;
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #EFECE5;
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: #FAF8F4; }
+  tr.total-row td {
+    background: #141416 !important;
+    color: var(--white);
+    font-weight: 700;
+    font-family: 'Sora', sans-serif;
+    font-size: 13.5px;
+  }
+  tr.total-row td .hl { color: var(--yellow); }
+  tr.addon-row td {
+    background: #FFF9E6 !important;
+    font-weight: 600;
+  }
+  .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .price-strong {
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .savings-tag {
+    display: inline-block;
+    background: var(--green-bg);
+    color: var(--green);
+    font-weight: 700;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .warn-tag {
+    display: inline-block;
+    background: var(--red-bg);
+    color: var(--red);
+    font-weight: 700;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+
+  /* Two-Wall Visual */
+  .two-wall {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid var(--ink);
+    margin: 20px 0;
+  }
+  .wall-left {
+    background: var(--ink);
+    color: var(--white);
+    padding: 24px;
+    border-right: 4px dashed var(--yellow);
+  }
+  .wall-right {
+    background: var(--white);
+    color: var(--ink);
+    padding: 24px;
+  }
+  @media (max-width: 760px) {
+    .two-wall { grid-template-columns: 1fr; }
+    .wall-left { border-right: none; border-bottom: 4px dashed var(--yellow); }
+  }
+
+  /* Studio Offer Accordion / Block */
+  .offer-block {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  }
+  .offer-head {
+    background: var(--ink);
+    color: var(--white);
+    padding: 22px 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .offer-code {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--ink);
+    font-family: 'Sora', sans-serif;
+    font-weight: 800;
+    font-size: 12px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  .offer-head h3 {
+    font-size: 21px;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .offer-head .sub {
+    font-size: 13.5px;
+    color: #D4D4D8;
+    max-width: 680px;
+  }
+  .offer-price-box {
+    background: #1C1C22;
+    border: 1px solid #34343E;
+    border-radius: 10px;
+    padding: 12px 16px;
+    text-align: right;
+    min-width: 240px;
+  }
+  .offer-price-box .lbl {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted-light);
+    font-weight: 600;
+  }
+  .offer-price-box .amt {
+    font-family: 'Sora', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--yellow);
+    line-height: 1.25;
+  }
+  .offer-price-box .alt {
+    font-size: 12px;
+    color: #D4D4D8;
+    margin-top: 3px;
+  }
+  .offer-body {
+    padding: 24px 26px;
+  }
+  .offer-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .meta-box {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 13px;
+  }
+  .meta-box h4 {
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  /* Change Log Cards */
+  .pivot-row {
+    display: grid;
+    grid-template-columns: 1fr 24px 1fr;
+    gap: 14px;
+    align-items: center;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+  }
+  .pivot-old { color: var(--muted); font-size: 13.5px; }
+  .pivot-old .tag { color: var(--red); font-weight: 700; font-size: 11px; text-transform: uppercase; display: block; margin-bottom: 3px; }
+  .pivot-arrow { font-weight: 800; color: var(--ink); text-align: center; font-size: 18px; }
+  .pivot-new { font-size: 13.5px; }
+  .pivot-new .tag { color: var(--green); font-weight: 700; font-size: 11px; text-transform: uppercase; display: block; margin-bottom: 3px; }
+  @media (max-width: 720px) {
+    .pivot-row { grid-template-columns: 1fr; }
+    .pivot-arrow { transform: rotate(90deg); }
+  }
+
+  /* Currency visibility controls */
+  body.mode-inr .col-usd { display: none; }
+  body.mode-usd .col-inr { display: none; }
+
+  /* Tabs inside Evidence section */
+  .tab-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .tab-btn {
+    border: 1.5px solid var(--ink);
+    background: var(--white);
+    color: var(--ink);
+    font-family: 'Sora', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab-btn.active {
+    background: var(--ink);
+    color: var(--yellow);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Footer */
+  footer {
+    background: var(--ink);
+    color: var(--muted-light);
+    padding: 36px 24px;
+    font-size: 13px;
+    border-top: 4px solid var(--red);
+  }
+  .footer-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  /* Print Optimization */
+  @media print {
+    .topbar, .tab-bar { display: none !important; }
+    .tab-panel { display: block !important; margin-bottom: 24px; }
+    body { background: #fff; font-size: 12px; }
+    .offer-block, .card, .card-dark { break-inside: avoid; }
+  }
+</style>
+</head>
+<body class="mode-both">
+
+<!-- STICKY NAVIGATION -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo-lockup" href="#top">
+      <img src="design-system/logos/yan-mark-color.svg" alt="You Are Noticed Peeping Cyclops" style="width:34px; height:34px; border-radius:7px;" />
+      <span class="logo-text" style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; letter-spacing:-0.02em;">YOU ARE NOTICED<span style="display:inline-block;width:6px;height:6px;background:var(--red);margin-left:3px;"></span></span>
+      <span class="logo-sub">2027 Team Master Plan &amp; Brand Hub</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#vision">Vision</a>
+      <a href="#pivots">Why We Changed</a>
+      <a href="#evidence">Evidence &amp; MCA</a>
+      <a href="#lab">Lab Offers</a>
+      <a href="#studio">Studio Offers</a>
+      <a href="#team">Team &amp; Content</a>
+      <a href="#roadmap">6-Month Exit</a>
+      <a href="#design-system" style="color:var(--yellow); font-weight:700;">Design &amp; Assets</a>
+    </nav>
+    <div class="currency-toggle" title="Toggle displayed pricing currency">
+      <button type="button" class="active" data-mode="both">Both</button>
+      <button type="button" data-mode="inr">India (₹)</button>
+      <button type="button" data-mode="usd">UAE / US ($)</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="eyebrow"><span class="dot"></span> INTERNAL CO-FOUNDER PLAYBOOK · UPDATED 27 DEC 2026</div>
+    <h1>World-class creative craft. <span class="accent">Data that speaks for itself.</span> Distribution built to compound.</h1>
+    <p class="hero-lead">
+      <strong>You Are Noticed</strong> is India's AI-native creative and distribution house for software and modern brands—split cleanly into two doors: <strong>You Are Noticed Studio</strong> (high-retention, high-ticket growth infrastructure) and <strong>You Are Noticed Lab</strong> (mass-scale data vaults, execution tools, and Kinomate).
+    </p>
+    <div class="hero-kpis">
+      <div class="kpi-card">
+        <div class="kpi-label">6-Month Mission (Jan–Jun 2027)</div>
+        <div class="kpi-val">₹5L+ / mo MRR</div>
+        <div class="kpi-sub">2–3 high-retention Studio clients + Lab cashflow → leave day job safely by June 2027.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Studio Capacity Rule</div>
+        <div class="kpi-val">2 New / Qtr</div>
+        <div class="kpi-sub">Public cap: 5/qtr · Internal Q1–Q2 cap: max 2/qtr to obsess over delivery &amp; retention.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Primary Studio Markets</div>
+        <div class="kpi-val">India + UAE / US</div>
+        <div class="kpi-sub">1,600+ funded/cross-border Indian SaaS + UAE blue ocean (~200 Meta agency ads).</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Proprietary Intelligence Moat</div>
+        <div class="kpi-val">12,000+ Records</div>
+        <div class="kpi-sub">5,405 SaaS Ads · 520 GTM Playbooks · 250 ChatGPT Ads · 2,006 Ads Scenarios · 128 Tracking QA.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+  <!-- SECTION 1: BRAND & TWO-DOOR ARCHITECTURE -->
+  <section id="vision">
+    <div class="sec-header">
+      <div>
+        <div class="sec-num">01 / BRAND &amp; ARCHITECTURE</div>
+        <h2>What We Are Building — One House, Two Clean Doors</h2>
+      </div>
+      <p class="sec-desc">Why we refuse to mix ₹299 tools and ₹5L infrastructure builds on the same storefront—and how both wings multiply each other.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card-dark">
+        <span class="pill pill-ink" style="background:#FFD400;color:#080808;">DOOR 1 · HIGH-TICKET PRESTIGE</span>
+        <h3>You Are Noticed Studio</h3>
+        <p style="margin-bottom:14px;">Our 3-discipline senior pod (<strong>Creative Strategy + AI Film/Avatar + Growth/Martech Engineering</strong>) builds, launches, and scales complete distribution engines for funded SaaS &amp; modern brands.</p>
+        <ul class="clean">
+          <li><strong>The Enemy:</strong> Legacy agencies take 90 days to ship one film. Performance shops take 2 days to ship 30 forgettable ads. We don't pick sides.</li>
+          <li><strong>Target ICP:</strong> Funded &amp; cross-border Indian SaaS ($500k–$10M ARR), UAE/MENA SaaS, and Agencies (white-label partner).</li>
+          <li><strong>Scarcity:</strong> Publicly capped at <strong>5 new clients/quarter</strong>; internally capped at <strong>max 2/quarter</strong> in Q1–Q2 for elite retention.</li>
+          <li><strong>Core North Star:</strong> 12+ month client retention through embedded infrastructure (Slack + Call-to-Avatar + Attribution + Compounding SEO/AEO).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="pill pill-red">DOOR 2 · MASS-SCALE CASHFLOW</span>
+        <h3>You Are Noticed Lab</h3>
+        <p style="margin-bottom:14px;">The exact verified ad vaults, paid-ads failure databases, execution agents, and <strong>Kinomate (Video Machine)</strong> our Studio runs on—sold globally in INR &amp; USD to founders and agencies.</p>
+        <ul class="clean">
+          <li><strong>The Ogilvy Reframe:</strong> David Ogilvy published <em>Ogilvy on Advertising</em> for the price of a book—giving away frameworks didn't make him cheap; it made him the undisputed authority.</li>
+          <li><strong>Immediate Cashflow Bridge:</strong> Studio deals take 4–10 weeks to close. Lab starts generating cash in <strong>January 2027</strong> from data we already own.</li>
+          <li><strong>Zero-Ad-Spend Growth:</strong> Driven by programmatic SEO (<code>/chatgpt-ads-library</code>, 520 <code>/gtm/[brand]</code> pages) + Human Long-Form YouTube + All-Out AI Short-Form clips.</li>
+          <li><strong>Public Naming Rule:</strong> Never mention internal workspace tool names publicly — always say <em>"in our system"</em>. Use <strong>You Are Noticed</strong> in copy; <strong>UR</strong> strictly as the compact badge.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- TWO-WALL MODEL -->
+    <div style="margin-top:26px;">
+      <h3 style="margin-bottom:10px; font-size:19px;">Our Signature Intellectual Property: The Distribution Match &amp; Two-Wall Model</h3>
+      <p style="color:var(--muted); margin-bottom:14px; font-size:14px;">Before taking ₹1 of ad spend, we calculate real auction math (<code>Meta CPC ≈ 60–70% of Search CPC</code>, <code>50 conversions/week</code> Meta learning floor) and draw an honest wall between what acquisition controls and what the client's app controls.</p>
+      <div class="two-wall">
+        <div class="wall-left">
+          <span class="pill" style="background:#FFD400;color:#080808;">WALL 1 · WHAT WE OWN (ACQUISITION)</span>
+          <h3 style="color:#fff; margin-bottom:8px;">Ad → Click → Lander / Hook → Qualified Signup</h3>
+          <p style="font-size:13.5px; color:#D4D4D8; margin-bottom:12px;">Metric we control: <strong>Cost per Qualified Signup / ICP Lead</strong> &amp; clean algorithm training.</p>
+          <ul class="clean">
+            <li>Realistic acquisition CAC improvement from sharp creative + funnel message-match: <strong>15%–25% reduction</strong> (never fantasy 8x multipliers).</li>
+            <li>Honest learning-phase reality: ~$1,000/day exits learning in ~7 days; sub-$500/day takes 15+ days minimum.</li>
+            <li>If category CPC is $13 (e.g., vs. Shopify), $50/day CANNOT train Search—we route budget to Creative Meta Funnels, Outreach &amp; Comparison SEO/AEO instead.</li>
+          </ul>
+        </div>
+        <div class="wall-right">
+          <span class="pill pill-red">WALL 2 · WHAT THE CLIENT'S APP OWNS (ACTIVATION)</span>
+          <h3 style="margin-bottom:8px;">Signup → Onboarding → Activation → Paid (CVR₂)</h3>
+          <p style="font-size:13.5px; color:var(--muted); margin-bottom:12px;">Metric their product controls: <strong>Signup-to-Paid Conversion &amp; Retention</strong>.</p>
+          <ul class="clean">
+            <li>If an app leaks 95% of signups post-registration, better ads cannot save CAC—fixing CVR₂ requires product marketing &amp; onboarding optimization.</li>
+            <li><strong>What we DO:</strong> Wire PostHog/GA4 to pinpoint the exact in-app drop-off and flag pricing/onboarding fixes.</li>
+            <li><strong>Why this protects us:</strong> We NEVER offer our <strong>3–4% Sales Share Hybrid</strong> unless a client already has a proven historical CVR₂ (1+ yr, 100–300+ active <em>paying</em> users).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: WHY WE CHANGED / STRATEGIC AUDIT TRAIL -->
+  <section id="pivots">
+    <div class="sec-header">
+      <div>
+        <div class="sec-num">02 / STRATEGIC AUDIT TRAIL</div>
+        <h2>Why We Reworked Our Offers — Every Decision Explained</h2>
+      </div>
+      <p class="sec-desc">So the entire team understands <em>why</em> our final 2027 plan looks the way it does compared to older drafts.</p>
+    </div>
+
+    <div class="pivot-row">
+      <div class="pivot-old"><span class="tag">Old Draft</span>Primary ICP = Broad Indian D2C E-commerce + ₹47.5k/mo agency package.</div>
+      <div class="pivot-arrow">→</div>
+      <div class="pivot-new"><span class="tag">Final 2027 Decision</span><strong>Funded/Cross-Border SaaS ($500k–$10M ARR) + UAE SaaS + Agencies.</strong> Indian D2C is crowded &amp; margin-crushed (COD/RTO); only the top 10% have budget. SaaS has 75–90% margins, global USD/AED budgets, and zero creative-house competition.</div>
+    </div>
+
+    <div class="pivot-row">
+      <div class="pivot-old"><span class="tag">Old Draft</span>30-Day Launch Sprint first → then 60-Day Infrastructure later; promising fast 30-day SaaS results.</div>
+      <div class="pivot-arrow">→</div>
+      <div class="pivot-new"><span class="tag">Final 2027 Decision</span><strong>S1 = 60-Day Distribution Infrastructure FIRST → S2 = 30-Day Launch / Booster Push AFTER.</strong> Launching before CAPI, funnels, and retargeting exist leaks 80% of launch traffic. 60 days prevents rushed deadlines and covers real 15+ day Meta/Google learning curves honestly.</div>
+    </div>
+
+    <div class="pivot-row">
+      <div class="pivot-old"><span class="tag">Old Draft</span>Discounting existing brands vs. new brands on infrastructure builds; quoting ±15% variable ad film bills.</div>
+      <div class="pivot-arrow">→</div>
+      <div class="pivot-new"><span class="tag">Final 2027 Decision</span><strong>Existing brands cost MORE (₹5L vs ₹4L) — never discounted.</strong> Auditing legacy pixels, broken CAPI, and messy ad accounts takes <em>more</em> senior work than greenfield. All films use confident <strong>fixed quotes</strong> (buffer baked internally).</div>
+    </div>
+
+    <div class="pivot-row">
+      <div class="pivot-old"><span class="tag">Old Draft</span>Selling generic markdown skills (Idea Gen ₹1.5k, Social Strategy ₹2k, Basic SEO Skill ₹5k) + "unlimited statics" + 3–4% profit share.</div>
+      <div class="pivot-arrow">→</div>
+      <div class="pivot-new"><span class="tag">Final 2027 Decision</span><strong>Free generic skills (beating 35K–68K-star GitHub repos); charge ONLY for verified data vaults &amp; real execution code.</strong> Replaced "unlimited statics" with capped monthly volumes (30–50) and switched profit share → <strong>Application-Only 3–4% of New Collected Sales</strong> (auditable, zero accounting games).</div>
+    </div>
+
+    <div class="pivot-row">
+      <div class="pivot-old"><span class="tag">Old Draft</span>Standalone India AI Ad Film priced at ₹3.5L–₹12L; Kinomate sold mainly to small domestic Indian agencies at ₹85k + ₹35k setup.</div>
+      <div class="pivot-arrow">→</div>
+      <div class="pivot-new"><span class="tag">Final 2027 Decision</span><strong>Calibrated to live market data:</strong> Standalone India Hero Film tuned to <strong>₹1.75L–₹3.5L</strong> (matching verified ₹1L–₹4.5L India AI film rates; UAE/US stays $5k–$10k+). Killed painful separate setup fees on Kinomate (clean <strong>₹49k/₹65k/₹99k</strong> &amp; <strong>$699–$1,499 Global</strong> targeting agencies paying $110–$550/mo to Arcads/Creatify).</div>
+    </div>
+
+    <div class="pivot-row">
+      <div class="pivot-old"><span class="tag">Old Draft</span>All 3 co-founders filming daily; running ₹10k/mo cold Meta ads to webinars; blasting 300 directories at once.</div>
+      <div class="pivot-arrow">→</div>
+      <div class="pivot-new"><span class="tag">Final 2027 Decision</span><strong>Human Arup on Long-Form YouTube × All-Out AI Avatars (<code>ur-noticed-character-video</code> + Kinomate) on Short-Form &amp; 3 Clipping Accounts.</strong> ₹10k/mo funds API credits &amp; MCA enrichment (not cold webinars). Directory agent submits <strong>paced, one-by-one</strong> (Google-safe).</div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: MARKET RESEARCH, MCA DATA, META AD LIBRARY & KEYWORDS -->
+  <section id="evidence">
+    <div class="sec-header">
+      <div>
+        <div class="sec-num">03 / VERIFIED MARKET EVIDENCE (DEC 27, 2026)</div>
+        <h2>The Data Behind Our Strategy: MCA, Meta Ad Library, Keywords &amp; Comps</h2>
+      </div>
+      <p class="sec-desc">Every claim grounded in official government filings, live Dec 27 Meta Ad Library pulls, Google Autocomplete, and verified industry reports.</p>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="tab-mca">1. MCA India Data (Nov 2026)</button>
+      <button class="tab-btn" data-tab="tab-meta">2. Live Meta Ad Library</button>
+      <button class="tab-btn" data-tab="tab-kw">3. Search Volumes &amp; GitHub Audit</button>
+      <button class="tab-btn" data-tab="tab-macro">4. Macro Budgets &amp; SaaS Comps</button>
+    </div>
+
+    <!-- TAB 1: MCA DATA -->
+    <div class="tab-panel active" id="tab-mca">
+      <div class="grid-4" style="margin-bottom:18px;">
+        <div class="card"><div class="kpi-label" style="color:var(--muted);">Nov 2026 MCA Filings</div><div style="font-family:Sora;font-size:26px;font-weight:800;">29,590</div><div style="font-size:12.5px;color:var(--muted);">Companies + LLPs registered Nov 1–30, 2026 (published Dec 5, 2026).</div></div>
+        <div class="card"><div class="kpi-label" style="color:var(--muted);">SaaS &amp; Software (Explicit SaaS/AI)</div><div style="font-family:Sora;font-size:26px;font-weight:800;color:var(--red);">4,301 <span style="font-size:16px;color:var(--ink);">(906)</span></div><div style="font-size:12.5px;color:var(--muted);">906 explicit SaaS/AI product signals + 3,395 IT services. Top: MH, KA, TS, TN, UP.</div></div>
+        <div class="card"><div class="kpi-label" style="color:var(--muted);">New Marketing Agencies / Mo</div><div style="font-family:Sora;font-size:26px;font-weight:800;">390</div><div style="font-size:12.5px;color:var(--muted);">248 companies + 142 LLPs (355 ad/marketing NIC 73100). Top: MH, TS, DL, UP, KA.</div></div>
+        <div class="card"><div class="kpi-label" style="color:var(--muted);">E-commerce &amp; D2C / Mo</div><div style="font-family:Sora;font-size:26px;font-weight:800;">409 <span style="font-size:16px;color:var(--muted);">(365 pure)</span></div><div style="font-size:12.5px;color:var(--muted);">Less than half the explicit SaaS/AI volume, with far tighter net margins.</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>100-Company Enriched SaaS Sample (Real Hit Rates)</h3>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">From 100 brand-new Nov 2026 SaaS/AI registrations (~4 weeks old), zero guessed emails:</p>
+          <ul class="clean">
+            <li><strong>100 / 100 (100%):</strong> Verified Paid-up &amp; Authorised Capital</li>
+            <li><strong>97 / 100 (97%):</strong> Verified MCA Directors / Management Names</li>
+            <li><strong>32 / 100 (32%):</strong> Confirmed Live Product Website (~290 live new SaaS sites/month!)</li>
+            <li><strong>27 / 100 (27%):</strong> Verified Direct Public / Founder Emails <em>(masked CA/CS emails excluded!)</em></li>
+            <li><strong>0% Head of Marketing hired yet:</strong> Founders/Directors are the direct buyers right now.</li>
+          </ul>
+          <div class="callout" style="margin-top:14px; margin-bottom:0; padding:12px 14px; font-size:12.5px;">
+            <strong>DPDP Act Compliance (Enforcement May 13, 2027):</strong> MCA director names &amp; DINs are legally mandated public records under Sec 3(c)(ii)(B). Stick strictly to publicly self-published business emails &amp; LinkedIn—never scraped personal phone numbers.
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Sample Verified Leads &amp; How We Route MCA Cohorts</h3>
+          <ul class="clean" style="margin-bottom:14px;">
+            <li><strong>ProofLoop AI (KA):</strong> Causal AI for enterprise outcome measurement</li>
+            <li><strong>Stylomo AI (MH):</strong> AI studio catalogue photography for fashion brands <em>(PLG SaaS)</em></li>
+            <li><strong>Xbot360 Software (TS):</strong> Dhandha Dheko SMB operating platform</li>
+            <li><strong>Deltavix AI (TS):</strong> WhatsApp/Voice AI &amp; RAG agents</li>
+            <li><strong>Aarokin Healthtech (MH):</strong> Consumer family health app</li>
+            <li><strong>Orcana.ai India (TS):</strong> AI OS for pharma commercialization <em>(subsidiary signal!)</em></li>
+          </ul>
+          <div style="background:var(--paper); border-radius:10px; padding:14px; font-size:13px;">
+            <strong>Critical Routing Rule:</strong><br/>
+            • <strong>Fresh 0–60d MCA Cohort:</strong> Route primarily to <strong>Lab (L0/L1/Kinomate)</strong> — only pitch Studio S1 to high-capital / VC-funded / global-subsidiary exceptions.<br/>
+            • <strong>6–24 Mo Funded / Cross-Border SaaS Cohort:</strong> Primary target for <strong>Studio S1–S3</strong> (real ARR &amp; ad-budget capability).
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: LIVE META AD LIBRARY -->
+    <div class="tab-panel" id="tab-meta">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Market</th>
+              <th>Exact Meta Ad Library Query</th>
+              <th class="num">Active Ads</th>
+              <th>Who Is Actually Running Ads Today (Dec 27, 2026)</th>
+              <th>Strategic Takeaway</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>India</strong></td><td><code>AI marketing tools</code></td><td class="num"><strong>~5,700</strong></td><td>Be10x (₹9 workshop), Open Weaver (₹299/mo), Vid.ai, Adobe, Coursera</td><td>Huge demand, completely flooded with ₹9–₹299 mass workshops.</td></tr>
+            <tr><td><strong>India</strong></td><td><code>Claude AI</code></td><td class="num"><strong>~5,700</strong></td><td>Official Claude, Ira Edu-Tech (₹199 Excel+Claude), Android Devs, Bluehost, Hatchable</td><td>Surging mainstream awareness of Claude workflows in India.</td></tr>
+            <tr><td><strong>India</strong></td><td><code>AI video ads</code></td><td class="num"><strong>~3,500</strong></td><td>FlyAds.ai ("Video ads in ₹99/-"), Meta Advantage+, Buzzy Now, Tutedude</td><td>Commoditized mobile apps dominate low end; high-craft space is wide open.</td></tr>
+            <tr><td><strong>India</strong></td><td><code>performance marketing agency</code></td><td class="num"><strong>~2,200</strong></td><td>AdYogi (Libas case study), Good Creator Co., Weird, Tring India</td><td>Heavily D2C/celebrity/influencer focused—not B2B SaaS + Martech.</td></tr>
+            <tr><td><strong>India</strong></td><td><code>SaaS marketing agency</code></td><td class="num"><strong>~1,700</strong></td><td>ByteHint (₹50k MVP+ads), SDC (₹9,999/yr WhatsApp CRM), SkitMedia (outbound), Betyphon</td><td><strong>White space confirmed:</strong> Almost ZERO high-taste creative + attribution SaaS houses.</td></tr>
+            <tr><td><strong>India</strong></td><td><code>AI ads agency</code></td><td class="num"><strong>~1,400</strong></td><td>AI Film Makers (₹99 workshop to sell ₹20k films), Grexa.AI, UAbility, Digital Scholar</td><td>Strong proof to avoid "₹99 webinar" positioning so CMOs see Ogilvy, not gurus.</td></tr>
+            <tr class="addon-row"><td><strong>UAE</strong></td><td><code>performance marketing agency</code></td><td class="num"><strong>~200</strong></td><td>Kong (AI ROAS tool), Roininja (iGaming/fintech), Kohinoorr, Digitz, Offplan Lion</td><td><strong>CONFIRMED BLUE OCEAN:</strong> Virtually empty for B2B SaaS creative/growth houses!</td></tr>
+            <tr><td><strong>UAE</strong></td><td><code>AI video</code></td><td class="num"><strong>~29,000</strong></td><td>Nexus, Framly, Snaptou, TurboScribe, Sondo ai, FacelessReels</td><td>Massive regional appetite for AI video—dominated by consumer apps, not B2B/agency tools.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 3: SEARCH VOLUMES & GITHUB -->
+    <div class="tab-panel" id="tab-kw">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Lab Product / Keyword Cluster</th>
+              <th>Est. Monthly Volume (Ahrefs / Semrush Baselines)</th>
+              <th>Live Google Autocomplete Today (US &amp; India)</th>
+              <th>SEO &amp; Monetization Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Kinomate (AI Video / Avatar / Reels)</strong></td>
+              <td><code>ai video generator</code>: <strong>90K–150K US / 40K–70K IN</strong><br/><code>ai avatar video</code>: <strong>15K–30K US / 8K–15K IN</strong><br/><code>ai video ad maker</code> / <code>reels</code>: <strong>8K–15K US / 6K–14K IN</strong></td>
+              <td><code>saas explainer video ai</code>, <code>ai video ad generator</code>, <code>ai reels generator from video</code></td>
+              <td><span class="savings-tag">HUGE DEMAND</span> Win long-tail B2B/agency keywords + YouTube/Reels demos.</td>
+            </tr>
+            <tr class="addon-row">
+              <td><strong>ChatGPT Ads + SaaS Ad Library</strong></td>
+              <td><code>meta ad library</code>: <strong>100K–200K+ US</strong><br/><code>saas ad examples</code>: <strong>300–900/mo</strong><br/><code>chatgpt ads library</code>: <strong>Exploding Blue Ocean</strong></td>
+              <td><strong><code>chatgpt ads library</code></strong>, <strong><code>chatgpt ads india</code></strong>, <code>chatgpt ads pricing india</code>, <code>b2b saas meta ads</code></td>
+              <td><span class="savings-tag">#1 ORGANIC WIN</span> Launch <code>/chatgpt-ads-library</code> FIRST with our 250 captured cards!</td>
+            </tr>
+            <tr>
+              <td><strong>520 SaaS GTM Playbooks (Free L0)</strong></td>
+              <td>High evergreen B2B volume across <code>saas gtm strategy</code> + 520 brand names</td>
+              <td><code>saas go to market strategy pdf</code>, <code>saas marketing case study</code></td>
+              <td><span class="savings-tag">PROGRAMMATIC SEO</span> 520 indexable <code>/gtm/[brand]</code> pages = zero-ad-spend funnel.</td>
+            </tr>
+            <tr>
+              <td><strong>Tracking QA &amp; Ads Mistakes</strong></td>
+              <td>High evergreen checklist volume + rising <code>meta capi setup</code> (CPC ₹80–₹300 IN / $5–$15 US)</td>
+              <td><code>google ads audit checklist 2026</code>, <code>meta ads audit checklist</code>, <code>meta capi setup</code></td>
+              <td><span class="savings-tag">HIGH BUYER INTENT</span> Converts into ₹299 Sheet, ₹2,000 Rules &amp; Studio S1.</td>
+            </tr>
+            <tr>
+              <td><strong>Paced Directory &amp; Backlink Agent</strong></td>
+              <td><code>directory submission</code>: <strong>1K–3K/mo</strong> · <code>startup directories</code>: <strong>500–1.5K/mo</strong> · <code>saas directories</code>: <strong>300–800/mo</strong></td>
+              <td><code>startup directory submission service</code>, <code>saas directory listing</code>, <code>haro alternatives</code></td>
+              <td><span class="savings-tag">HIGH CONVERSION</span> Direct transactional intent; beats ListingBott ($299–$499).</td>
+            </tr>
+            <tr>
+              <td><strong>Generic Prompt/Skill Agents</strong></td>
+              <td>Surging dev/marketer interest (hundreds–low thousands/mo)</td>
+              <td><code>claude seo skill github</code>, <code>ai seo agent github</code>, <code>seo ai agent free</code></td>
+              <td><span class="warn-tag">REWORKED TO FREE</span> <code>claude-seo</code> (35K stars) &amp; <code>marketingskills</code> (68K stars) are FREE on GitHub!</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 4: MACRO BUDGETS & SAAS COMPS -->
+    <div class="tab-panel" id="tab-macro">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Verified SaaS Agency Retainers &amp; CPCs (2025–2026)</h3>
+          <ul class="clean">
+            <li><strong>India SaaS Ecosystem (Bain):</strong> 1,600+ VC-funded SaaS companies; ARR scaling toward $30B–$35B by 2027; VC software funding up ~1.5x YoY.</li>
+            <li><strong>India Agency Retainers ($1M–$10M ARR):</strong> <strong>₹1.5L – ₹4L/month</strong> (Pre-seed &lt;$1M caps at ₹75k–₹1.5L/mo; Enterprise $10M+ pays ₹4L–₹8L+/mo).</li>
+            <li><strong>UAE / Dubai Retainers ($1M–$10M ARR):</strong> <strong>AED 30,000 – AED 75,000/month ($8,000 – $20,000/mo)</strong> — making our $4k–$6.5k/mo offer a ~50% arbitrage win.</li>
+            <li><strong>Verified CPCs:</strong> <code>SaaS marketing agency</code> = ₹250–₹900 (IN) / $15–$40+ (US). <code>B2B SaaS SEO agency</code> = ₹300–₹1,200 (IN) / $20–$45+ (US).</li>
+            <li><strong>Verified India AI Commercial Rates:</strong> Social hooks ₹5k–₹15k · Signature 30–60s hero ₹20k–₹75k · Campaign-grade multi-scene AI film <strong>₹1L–₹4.5L+</strong> (US/UAE launch films: $4k–$25k+).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Global Product Comps Validating Lab &amp; Kinomate</h3>
+          <ul class="clean">
+            <li><strong>Creatify AI (URL-to-Video Ads):</strong> <strong>$9M ARR</strong>, $15.5M Series A ($15–$195/mo credit-metered).</li>
+            <li><strong>Arcads (AI Avatar Ads):</strong> Raised <strong>$16M Seed</strong> ($110–$550+/mo credit-metered).</li>
+            <li><strong>Foreplay.co (Ad Library + MCP):</strong> Bootstrapped standard ($59–$459/mo).</li>
+            <li><strong>Atria AI (Ad Library + Maker):</strong> $129–$959/mo billed annually.</li>
+            <li><strong>ListingBott / BoringLaunch (Paced Directories):</strong> <strong>$149–$649 one-time</strong> for 50–100 paced submissions.</li>
+            <li><strong>Indian Agency WTP Reality:</strong> 90% use AI daily (20–25% of software spend), but small agencies resist high monthly seats (~₹1.5k–₹2.5k/seat/mo) → market Kinomate heavily to <strong>top 15% Indian agencies + Global/UAE agencies</strong> paying $110–$550/mo today.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: WING 1 — YOU ARE NOTICED LAB -->
+  <section id="lab">
+    <div class="sec-header">
+      <div>
+        <div class="sec-num">04 / WING 1 · MASS-SCALE PRODUCT ARM</div>
+        <h2>You Are Noticed Lab — Complete Offer List</h2>
+      </div>
+      <p class="sec-desc">Zero client cap. Launches January 2027 for immediate cashflow while Studio deals close. Every paid SKU is a standalone data moat or working execution app.</p>
+    </div>
+
+    <div class="card-dark" style="margin-bottom:22px;">
+      <span class="pill" style="background:#FFD400;color:#080808;">L0 · ALWAYS-FREE LEAD-MAGNET LAYER (₹0 / $0)</span>
+      <div class="grid-4" style="margin-top:10px;">
+        <div>
+          <strong style="color:#fff;display:block;margin-bottom:4px;">L0.1 · 520+ SaaS GTM Studies</strong>
+          <p style="font-size:13px;">100% open access as 520 indexable <code>/gtm/[brand]</code> SEO pages (India, US, UAE).</p>
+        </div>
+        <div>
+          <strong style="color:#fff;display:block;margin-bottom:4px;">L0.2 · Free Ad &amp; ChatGPT Library</strong>
+          <p style="font-size:13px;">5–10 ads visible → email-only unlock (no password) for full Free Library &amp; <code>/chatgpt-ads-library</code> preview.</p>
+        </div>
+        <div>
+          <strong style="color:#fff;display:block;margin-bottom:4px;">L0.3 · Free Skill Starter Library</strong>
+          <p style="font-size:13px;">Free Idea Gen, Social Strategy, Basic Reels &amp; Basic SEO Audit skills (beats GitHub competition &amp; builds email list).</p>
+        </div>
+        <div>
+          <strong style="color:#fff;display:block;margin-bottom:4px;">L0.4 · Distribution Match Calc</strong>
+          <p style="font-size:13px;">Interactive Search/Meta CPC, Two-Wall CAC &amp; 50-event learning budget diagnostic tool.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:10px; font-size:18px;">L1 — Individual Standalone High-Moat Paid Offers (Launches January 2027)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Standalone Offer</th>
+            <th>Moat Type &amp; Exact Deliverables</th>
+            <th class="num col-inr">India Price</th>
+            <th class="num col-usd">Global Price</th>
+            <th>Alternative Cost Anchor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>L1.1</strong></td>
+            <td><strong>Attribution &amp; Tracking QA Pack</strong></td>
+            <td><span class="pill pill-soft" style="margin-bottom:4px;">Data Moat</span><br/>Diagnostic sheet + <strong>128 verified tracking QA scenarios</strong> (Meta CAPI, Pixel deduplication, GA4/PostHog, junk-trial pixel reconditioning). Impulse tripwire.</td>
+            <td class="num col-inr"><span class="price-strong">₹299</span></td>
+            <td class="num col-usd"><span class="price-strong">$9</span></td>
+            <td>₹25k–₹50k ($500–$1.5k) tracking audit</td>
+          </tr>
+          <tr>
+            <td><strong>L1.2</strong></td>
+            <td><strong>Meta &amp; Google Ads Leaks + Agent Rules</strong></td>
+            <td><span class="pill pill-soft" style="margin-bottom:4px;">Data Moat</span><br/>Check-and-select mistakes guide across Meta, Google Search, PMax &amp; LinkedIn — <strong>2,006 scenarios + 993 rules</strong> formatted as executable AI agent specs.</td>
+            <td class="num col-inr"><span class="price-strong">₹2,000</span></td>
+            <td class="num col-usd"><span class="price-strong">$39</span></td>
+            <td>₹40k–₹1L+ wasted ad spend / audit</td>
+          </tr>
+          <tr>
+            <td><strong>L1.3</strong></td>
+            <td><strong>Premium Ad &amp; ChatGPT Ads Library</strong></td>
+            <td><span class="pill pill-soft" style="margin-bottom:4px;">Data Moat</span><br/><strong>5,405 B2B SaaS Ads + 3,834 Unique Ads + 78 Frameworks + 250 ChatGPT Sponsored Ads</strong> + Brand Concept-Copy Prompt + Static Ad Gen Prompt + full Video structural breakdowns. <em>7-Day Brainstorm Guarantee.</em></td>
+            <td class="num col-inr"><span class="price-strong">₹2,999</span><br/><small style="color:var(--green);">Launch: ₹2,499</small></td>
+            <td class="num col-usd"><span class="price-strong">$59</span><br/><small style="color:var(--green);">Launch: $49</small></td>
+            <td>₹50k–₹1.5L/yr ad spy tools (Foreplay / Atria)</td>
+          </tr>
+          <tr>
+            <td><strong>L1.4</strong></td>
+            <td><strong>Paced Directory &amp; PR Submission Agent</strong></td>
+            <td><span class="pill pill-ink" style="margin-bottom:4px;">Execution Moat</span><br/>Automated plugin (Claude/ChatGPT/Antigravity) backed by 3,000+ directory index — submits <strong>paced, one-by-one</strong> across curated niche directories (never a 300-site spam blast) + HARO/PR outreach plugin.</td>
+            <td class="num col-inr"><span class="price-strong">₹3,999</span></td>
+            <td class="num col-usd"><span class="price-strong">$79</span></td>
+            <td>$149–$649 one-time (ListingBott / BoringLaunch)</td>
+          </tr>
+          <tr>
+            <td><strong>L1.5</strong></td>
+            <td><strong>Character &amp; AI Avatar Video Skill Pack</strong></td>
+            <td><span class="pill pill-ink" style="margin-bottom:4px;">Execution Moat</span><br/>Proprietary <strong>11-style AI avatar &amp; explainer production skill</strong> runnable in Claude/Antigravity — Zero-LatentSync v9 framing, pre-flight linter &amp; automated QA scripts (BYO API keys).</td>
+            <td class="num col-inr"><span class="price-strong">₹3,999</span></td>
+            <td class="num col-usd"><span class="price-strong">$79</span></td>
+            <td>Months of R&amp;D + ₹40k+/mo producer</td>
+          </tr>
+          <tr>
+            <td><strong>L1.6</strong></td>
+            <td><strong>Connected SEO Execution Plugin</strong></td>
+            <td><span class="pill pill-ink" style="margin-bottom:4px;">Execution Moat</span><br/>Closed-loop connected plugin handling end-to-end SEO/AEO execution, internal linking, content refresh, audits &amp; QA checks → delivers review-ready output (47-module / 26-agent system).</td>
+            <td class="num col-inr"><span class="price-strong">₹4,999</span></td>
+            <td class="num col-usd"><span class="price-strong">$99</span></td>
+            <td>₹40k–₹80k/mo SEO retainer</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-bottom:10px; font-size:18px;">L2 — Kinomate: The Founder &amp; Agency Video Machine (Launches Feb 2027)</h3>
+    <div class="grid-2">
+      <div class="card">
+        <span class="pill pill-ink">L2.1 · PRIMARY LAUNCH WEDGE (AGENCIES)</span>
+        <h3>Kinomate Agency Edition (Multi-Brand)</h3>
+        <p style="font-size:13.5px; color:var(--muted); margin-bottom:12px;">For Indian top-15% &amp; Global/UAE agencies tired of paying $110–$550/mo in credit-capped subscriptions.</p>
+        <ul class="clean" style="margin-bottom:16px;">
+          <li>Up to <strong>15 client workspaces</strong> + full commercial client rights.</li>
+          <li>Automated video editing + AI video generation via <strong>BYO API keys</strong> (ElevenLabs, Google Flow, HeyGen, LLMs — zero brand usage cap).</li>
+          <li>Brand <strong>Resource Library</strong> (reuses past clips), live app URL capture &amp; <strong>11 built-in edit styles</strong>.</li>
+          <li>Turnkey deployment + team onboarding + <strong>6 months API/CLI updates included</strong> (keep working version forever; optional yr-2 pass: ₹25k / $349).</li>
+        </ul>
+        <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:12px;">
+          <div>
+            <span class="col-inr"><strong style="font-family:Sora;font-size:20px;">₹99,000</strong> <small>all-in one-time</small></span>
+            <span class="col-usd" style="margin-left:8px;"><strong style="font-family:Sora;font-size:20px;">$1,499</strong> <small>all-in one-time</small></span>
+          </div>
+          <span class="savings-tag">vs ₹4.2L–₹6L/yr 1 Editor</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="pill pill-soft">L2.2 · BETA VALIDATED IN FEB (FOUNDERS)</span>
+        <h3>Kinomate Founder / Brand Edition</h3>
+        <p style="font-size:13.5px; color:var(--muted); margin-bottom:12px;">For SaaS &amp; product founders needing recurring how-to demos, product explainers &amp; YouTube videos (validated via 3–5 Feb beta pilots).</p>
+        <ul class="clean" style="margin-bottom:16px;">
+          <li>Single brand workspace, Resource Library, live app URL capture, 11 built-in styles, BYO API keys, 6 months updates included.</li>
+          <li><strong>Self-Deploy:</strong> 1-click setup guide + 30-day onboarding support.</li>
+          <li><strong>Turnkey Install:</strong> DFY cloud setup + Resource Library ingestion + <strong>1 custom brand-style calibration</strong> + <strong>First-Video-Rendered Guarantee</strong> (100% setup refund if no brand-accurate video in 14 days).</li>
+          <li>Optional Year-2 Update &amp; Style-Drop Pass: ₹15,000/yr | $199/yr.</li>
+        </ul>
+        <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:12px;">
+          <div>
+            <span class="col-inr"><strong style="font-family:Sora;font-size:18px;">₹49,000</strong> <small>Self</small> · <strong style="font-family:Sora;font-size:18px;">₹65,000</strong> <small>Turnkey</small></span>
+            <span class="col-usd" style="margin-left:8px;"><strong style="font-family:Sora;font-size:18px;">$699</strong> / <strong style="font-family:Sora;font-size:18px;">$999</strong></span>
+          </div>
+          <span class="savings-tag">Pays back &lt;60 days</span>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:12.5px; color:var(--muted); margin-top:12px;"><em>Note: <strong>L3 — Noticed Brain MCP</strong> (hosted MCP server for our 12,000+ row vault) is intentionally parked until L1 and Kinomate are printing steady cash.</em></p>
+  </section>
+
+  <!-- SECTION 5: WING 2 — YOU ARE NOTICED STUDIO -->
+  <section id="studio">
+    <div class="sec-header">
+      <div>
+        <div class="sec-num">05 / WING 2 · HIGH-TICKET RETENTION ENGINE</div>
+        <h2>You Are Noticed Studio — Itemized Value, Hours &amp; Pricing</h2>
+      </div>
+      <p class="sec-desc">Public cap: <strong>5 new clients/quarter</strong>. Internal Q1–Q2 cap: <strong>max 2 new clients/quarter</strong>. Every deliverable itemized against real DIY/agency hours and market rates.</p>
+    </div>
+
+    <div class="callout dark-callout">
+      <p><strong>How we explain our 65%–75% price advantage to India &amp; UAE buyers:</strong> "We aren't cheaper because we cut corners or use juniors. We're faster and leaner because we built our own production engine (Kinomate) and a 12,000-row strategy &amp; ad intelligence system—so a senior 3-discipline team delivers in 60 days what takes a 10-person agency 6 months."</p>
+    </div>
+
+    <!-- S1 -->
+    <div class="offer-block">
+      <div class="offer-head">
+        <div>
+          <h3><span class="offer-code">S1</span> The 60-Day Distribution Infrastructure Build</h3>
+          <p class="sub"><strong>Mandatory Core Foundation (Runs First).</strong> Installs your complete Martech, Tracking, SEO, Paid Creative, Organic Social, Custom AI Avatars &amp; Slack/Call-to-Video machine in 60 days.</p>
+        </div>
+        <div class="offer-price-box">
+          <div class="lbl">New Brand / Existing Brand (No Audit Discount)</div>
+          <div class="amt col-inr">₹4.0L / ₹5.0L <span style="font-size:13px;color:#fff;">(Q1 Pilot: ₹3.5L / ₹4.25L)</span></div>
+          <div class="amt col-usd">$7.5k / $9.5k <span style="font-size:13px;color:#fff;">(Q1 Pilot: $6k / $7.5k)</span></div>
+          <div class="alt">50% Day 1 / 50% Day 30 · 72–80% below DIY/agency</div>
+        </div>
+      </div>
+      <div class="offer-body">
+        <div class="table-wrap" style="margin-top:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Promised Deliverable Inside S1</th>
+                <th class="num">Normal Hours</th>
+                <th class="num col-inr">India Market Cost</th>
+                <th class="num col-usd">UAE / US Cost</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td><strong>Distribution Match Diagnostic &amp; Auction Reality Plan</strong> <em>(Day 3 Fast Win — Search vs Meta CPC, learning floor, Two-Wall plan)</em></td><td class="num">20 hrs</td><td class="num col-inr">₹45,000</td><td class="num col-usd">$1,200</td></tr>
+              <tr><td>2</td><td><strong>Martech, Meta CAPI, Google Enhanced Conv., GA4 &amp; PostHog Tracking Setup</strong> <em>(Day 7 Live)</em></td><td class="num">35 hrs</td><td class="num col-inr">₹85,000</td><td class="num col-usd">$2,200</td></tr>
+              <tr><td>3</td><td><strong>Brand Asset Library Setup &amp; Reusable Media Taxonomy</strong></td><td class="num">15 hrs</td><td class="num col-inr">₹25,000</td><td class="num col-usd">$600</td></tr>
+              <tr><td>4</td><td><strong>Lead Magnet / Interactive Funnel or Dedicated Lander + CRM Wiring</strong></td><td class="num">45 hrs</td><td class="num col-inr">₹1,20,000</td><td class="num col-usd">$2,800</td></tr>
+              <tr><td>5</td><td><strong>SEO &amp; AI-Search (AEO) Plan + Execution System + 6 Comparison Pages + Paced Directory Setup</strong></td><td class="num">55 hrs</td><td class="num col-inr">₹1,40,000</td><td class="num col-usd">$3,200</td></tr>
+              <tr><td>6</td><td><strong>Creative Strategy + Creative Library + Wave 1 Live Ads</strong> <em>(10 Video Ads + 15 Statics live by Day 30)</em></td><td class="num">70 hrs</td><td class="num col-inr">₹2,25,000</td><td class="num col-usd">$4,800</td></tr>
+              <tr><td>7</td><td><strong>Social Media &amp; Organic Growth Brand Strategy + Execution Engine</strong></td><td class="num">25 hrs</td><td class="num col-inr">₹60,000</td><td class="num col-usd">$1,400</td></tr>
+              <tr><td>8</td><td><strong>Custom AI Avatars Creation, Voice &amp; Brand Calibration</strong></td><td class="num">30 hrs</td><td class="num col-inr">₹90,000</td><td class="num col-usd">$2,000</td></tr>
+              <tr><td>9</td><td><strong>Kinomate / Video Creation System Implementation &amp; Brand Style Lock</strong></td><td class="num">35 hrs</td><td class="num col-inr">₹1,10,000</td><td class="num col-usd">$2,500</td></tr>
+              <tr><td>10</td><td><strong>Slack + Client/Team Meeting-Recording Pipeline</strong> <em>(daily founder/call insights → automated scripts &amp; videos)</em></td><td class="num">40 hrs</td><td class="num col-inr">₹1,30,000</td><td class="num col-usd">$3,000</td></tr>
+              <tr><td>11</td><td><strong>30 Days Live Paid Media + Outbound Messaging Test + Wave 2 Creative Iterations</strong> <em>(8–10 Vids + 10 Statics)</em></td><td class="num">65 hrs</td><td class="num col-inr">₹2,10,000</td><td class="num col-usd">$4,200</td></tr>
+              <tr><td>12</td><td><strong>4 Free Bonuses:</strong> Team Ad/GTM Vault Access + Wall-2 Activation Audit + 30-Prompt AI Search Baseline + 6 Founder Clips from Day-1 Call</td><td class="num">25 hrs</td><td class="num col-inr">₹1,60,000</td><td class="num col-usd">$2,250</td></tr>
+              <tr class="total-row">
+                <td colspan="2">TOTAL MARKET VALUE — NEW BRAND (Greenfield)</td>
+                <td class="num"><span class="hl">460 hrs</span></td>
+                <td class="num col-inr"><span class="hl">₹14,00,000</span></td>
+                <td class="num col-usd"><span class="hl">$30,150</span></td>
+              </tr>
+              <tr class="addon-row">
+                <td>+</td>
+                <td><strong>Existing Brand Audit Add-On:</strong> Legacy Tracking Audit, Pixel/CAPI Cleanup, Ad Account &amp; SEO Debt Overhaul</td>
+                <td class="num">+30 hrs</td>
+                <td class="num col-inr">+₹1,10,000</td>
+                <td class="num col-usd">+$2,500</td>
+              </tr>
+              <tr class="total-row">
+                <td colspan="2">TOTAL MARKET VALUE — EXISTING BRAND (Audit + Overhaul)</td>
+                <td class="num"><span class="hl">490 hrs</span></td>
+                <td class="num col-inr"><span class="hl">₹15,10,000</span></td>
+                <td class="num col-usd"><span class="hl">$32,650</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="offer-meta-grid">
+          <div class="meta-box">
+            <h4>Honest Risk Reversal</h4>
+            <strong>Day-30 Milestone Guarantee:</strong> If Tracking, Core Setup &amp; Wave 1 Ads miss Day 30 (assuming 48h client approvals), Month 2 drops <strong>25% automatically</strong>. Second 50% due only after Day-30 live milestones. 100% client ownership.
+          </div>
+          <div class="meta-box">
+            <h4>90-Minute Founder Promise</h4>
+            One 90-minute Day-1 download call + app/account access. Zero filming days required. Async 5-minute Loom approvals. Client funds own ad spend &amp; third-party APIs.
+          </div>
+          <div class="meta-box">
+            <h4>Internal Delivery Reality (3 Founders)</h4>
+            Using pre-built reusable connectors (Slack/Fathom → Kinomate, standard CAPI/PostHog templates), our 3-person team compresses <strong>460 market hrs → ~150–170 real team hrs</strong> (~25 hrs/wk per teammate) at max 2 clients/qtr.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S2 -->
+    <div class="offer-block">
+      <div class="offer-head">
+        <div>
+          <h3><span class="offer-code">S2</span> The 30-Day Launch / Product Booster Push</h3>
+          <p class="sub"><strong>Amplification Upsell — Runs AFTER S1 Infrastructure Is Live.</strong> Track A (New Brand Launch Push) launches Day 30 · Track B (Existing Brand Booster) amplifies a hero product with film + creators + ads.</p>
+        </div>
+        <div class="offer-price-box">
+          <div class="lbl">Fixed Execution Fee (+ Pass-Through Creator Fees)</div>
+          <div class="amt col-inr">₹2,50,000 <span style="font-size:13px;color:#fff;">(Q1 Pilot: ₹2.25L)</span></div>
+          <div class="amt col-usd">$5,000 <span style="font-size:13px;color:#fff;">(Q1 Pilot: $4,500)</span></div>
+          <div class="alt">72–75% savings vs ₹8.9L / $18.4k standalone</div>
+        </div>
+      </div>
+      <div class="offer-body">
+        <div class="table-wrap" style="margin-top:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Promised Deliverable Inside S2</th>
+                <th class="num">Normal Hours</th>
+                <th class="num col-inr">India Market Cost</th>
+                <th class="num col-usd">UAE / US Cost</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td><strong>Launch / Booster Strategy &amp; Offer Messaging Architecture</strong></td><td class="num">16 hrs</td><td class="num col-inr">₹40,000</td><td class="num col-usd">$900</td></tr>
+              <tr><td>2</td><td><strong>1 Unskippable Hero Launch / Product Explainer Film (45–60s + 3 Cutdowns)</strong></td><td class="num">80 hrs</td><td class="num col-inr">₹4,50,000</td><td class="num col-usd">$8,500</td></tr>
+              <tr><td>3</td><td><strong>Launch / Amplification Funnel &amp; Dedicated Lander + Tracking QA</strong></td><td class="num">25 hrs</td><td class="num col-inr">₹75,000</td><td class="num col-usd">$1,800</td></tr>
+              <tr><td>4</td><td><strong>6–8 Launch Performance Video Ads + 10 Statics</strong></td><td class="num">45 hrs</td><td class="num col-inr">₹1,65,000</td><td class="num col-usd">$3,500</td></tr>
+              <tr><td>5</td><td><strong>Creator Sourcing, Vetting, Reach-Band Modeling, Negotiation &amp; Briefing</strong></td><td class="num">35 hrs</td><td class="num col-inr">₹95,000</td><td class="num col-usd">$2,200</td></tr>
+              <tr><td>6</td><td><strong>Day-30 Launch Blitz &amp; 7-Day Live Amplification Optimization</strong></td><td class="num">24 hrs</td><td class="num col-inr">₹65,000</td><td class="num col-usd">$1,500</td></tr>
+              <tr class="total-row">
+                <td colspan="2">TOTAL STANDALONE MARKET VALUE</td>
+                <td class="num"><span class="hl">225 hrs</span></td>
+                <td class="num col-inr"><span class="hl">₹8,90,000</span></td>
+                <td class="num col-usd"><span class="hl">$18,400</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout" style="margin:12px 0 0; padding:14px 16px; font-size:13px;">
+          <strong>Creator Pricing &amp; Reach Transparency Rule:</strong> Each creator is quoted individually at <strong>transparent pass-through cost</strong> (client approves every pick). For the approved slate, we provide a <strong>Conservative Lower Limit</strong> (anchored in verified last-20-post medians, noting ±10–15% normal platform variance) and an <strong>Upper Upside Limit</strong>—crystal-clear expectations with zero fake reach promises.
+        </div>
+      </div>
+    </div>
+
+    <!-- S3 -->
+    <div class="offer-block">
+      <div class="offer-head">
+        <div>
+          <h3><span class="offer-code">S3</span> The Noticed Growth Pod (Monthly Retainer)</h3>
+          <p class="sub"><strong>Our Core MRR &amp; Retention Engine (3-Month Minimum).</strong> Runs Paid Media, Creative Testing, AI Avatar Content, Creators &amp; SEO/AEO every month.</p>
+        </div>
+        <div class="offer-price-box">
+          <div class="lbl">Fixed Scale (0% Share) · App-Only Hybrid</div>
+          <div class="amt col-inr">₹2.25L / ₹3.5L <span style="font-size:13px;color:#fff;">· Hybrid: ₹1.5L + 3–4%</span></div>
+          <div class="amt col-usd">$4.0k / $6.5k <span style="font-size:13px;color:#fff;">· Hybrid: $2.5k + 3–4%</span></div>
+          <div class="alt">61–70% below in-house 4-person pod</div>
+        </div>
+      </div>
+      <div class="offer-body">
+        <div class="table-wrap" style="margin-top:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Promised Monthly Deliverable (15-Video Growth Tier)</th>
+                <th class="num">Normal Hrs/Mo</th>
+                <th class="num col-inr">India Cost/Mo</th>
+                <th class="num col-usd">UAE / US Cost/Mo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td><strong>Full Meta + Google Search/YouTube Management &amp; Weekly Attribution</strong></td><td class="num">40 hrs</td><td class="num col-inr">₹1,10,000</td><td class="num col-usd">$2,500</td></tr>
+              <tr><td>2</td><td><strong>Monthly Performance Creative Engine</strong> <em>(15 Video Ads + 30 Statics)</em></td><td class="num">95 hrs</td><td class="num col-inr">₹2,60,000</td><td class="num col-usd">$5,200</td></tr>
+              <tr><td>3</td><td><strong>Ongoing AI Avatar + Slack/Call Insight-to-Video Organic Content</strong></td><td class="num">35 hrs</td><td class="num col-inr">₹95,000</td><td class="num col-usd">$2,000</td></tr>
+              <tr><td>4</td><td><strong>Compounding SEO/AEO Execution</strong> <em>(4–6 Bottom-of-Funnel Pages + Paced Citations/PR)</em></td><td class="num">35 hrs</td><td class="num col-inr">₹85,000</td><td class="num col-usd">$1,800</td></tr>
+              <tr><td>5</td><td><strong>Monthly Two-Wall PostHog/GA4 Review + CD/Editor/AM + 24h/6h Live-Outage SLA</strong></td><td class="num">25 hrs</td><td class="num col-inr">₹75,000</td><td class="num col-usd">$1,700</td></tr>
+              <tr class="total-row">
+                <td colspan="2">TOTAL MONTHLY IN-HOUSE / AGENCY VALUE (15-Video Growth)</td>
+                <td class="num"><span class="hl">230 hrs/mo</span></td>
+                <td class="num col-inr"><span class="hl">₹6,25,000/mo</span></td>
+                <td class="num col-usd"><span class="hl">$13,200/mo</span></td>
+              </tr>
+              <tr class="addon-row">
+                <td>+</td>
+                <td><strong>30-Video Scale Tier Add-On:</strong> +15 Video Ads + 20 Statics + Monthly B2B Micro-Creator Seeding (5–10 creators)</td>
+                <td class="num">+110 hrs/mo</td>
+                <td class="num col-inr">+₹2,75,000/mo</td>
+                <td class="num col-usd">+$6,300/mo</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="meta-box">
+            <h4>Option A — Standard Fixed (0% Sales Share)</h4>
+            • <strong>Upfront monthly payment</strong> for all new brands and brands not accepted into Hybrid.<br/>
+            • <strong>15-Video Growth:</strong> <span class="col-inr"><strong>₹2,25,000/mo</strong></span> <span class="col-usd"><strong>$4,000/mo</strong></span><br/>
+            • <strong>30-Video Scale:</strong> <span class="col-inr"><strong>₹3,50,000/mo</strong></span> <span class="col-usd"><strong>$6,500/mo</strong></span><br/>
+            • <em>6-hr emergency SLA strictly defined for live ad-account, checkout, or tracking outages.</em>
+          </div>
+          <div class="meta-box" style="border-color:var(--red); background:#FFFDF9;">
+            <h4 style="color:var(--red);">Option B — Aligned Hybrid (Application-Only · 4 Strict Gates)</h4>
+            • <strong>Price:</strong> <span class="col-inr"><strong>₹1.5L/mo Base (Cost+30%) + 3%–4% New Collected Sales</strong></span> <span class="col-usd"><strong>$2.5k/mo + 3–4% New Sales</strong></span> <em>(1st 12 mo of new acquired users)</em>.<br/>
+            • <strong>Gate 1:</strong> Operating <strong>1+ year</strong>.<br/>
+            • <strong>Gate 2:</strong> <strong>300+ active paying users</strong> (&lt;$50/mo) OR <strong>100+ active paying users</strong> ($50+/mo).<br/>
+            • <strong>Gate 3:</strong> Passes internal SEO/funnel/CVR₂ health audit.<br/>
+            • <strong>Gate 4:</strong> Agrees to real <strong>Distribution Match</strong> ad spend <em>(otherwise we decline)</em>.<br/>
+            • <em>Wall-1 Guarantee:</em> Miss baseline Cost per Qualified Signup by Month 2 → Month 3 creative runs at 0% margin until we beat it.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S4A & S4B -->
+    <div class="grid-2">
+      <div class="offer-block" style="margin-bottom:0;">
+        <div class="offer-head">
+          <div>
+            <h3><span class="offer-code">S4A</span> Standalone Flagship Ad Film</h3>
+            <p class="sub">Separate prestige offer (14–21 days). Calibrated to verified 2026 India &amp; UAE/US market pricing.</p>
+          </div>
+          <div class="offer-price-box" style="min-width:200px;">
+            <div class="lbl">Fixed Quote (50/25/25)</div>
+            <div class="amt col-inr">₹1.75L–₹3.5L <small style="color:#fff;font-size:11px;">(Camp: ₹5L–₹8L)</small></div>
+            <div class="amt col-usd">$5k–$10k <small style="color:#fff;font-size:11px;">(Camp: $12k–$20k)</small></div>
+          </div>
+        </div>
+        <div class="offer-body">
+          <ul class="clean" style="margin-bottom:14px;">
+            <li>3 Concept Routes → Script &amp; Storyboard (38 normal hrs)</li>
+            <li>1 Hero AI Commercial / Launch Film (45–60s) + studio sound design (85 normal hrs)</li>
+            <li>3 Platform Cutdowns (16:9, 9:16, 1:1) + 2 Paid Hook Variations (22 normal hrs)</li>
+            <li><strong>Normal Shoot Cost:</strong> 145 hrs (60–90d) · ₹10L–₹30L (India) / $20k–$50k (UAE/US).</li>
+          </ul>
+          <span class="savings-tag">~70–80% cheaper · 4x faster</span>
+        </div>
+      </div>
+
+      <div class="offer-block" style="margin-bottom:0;">
+        <div class="offer-head">
+          <div>
+            <h3><span class="offer-code">S4B</span> Agency Creative Partner Program</h3>
+            <p class="sub">Separate white-label monthly pod for performance/digital agencies. Creative only — zero media buying.</p>
+          </div>
+          <div class="offer-price-box" style="min-width:200px;">
+            <div class="lbl">Monthly Partner Rate</div>
+            <div class="amt col-inr">₹1,10,000 / mo</div>
+            <div class="amt col-usd">$2,000 / mo</div>
+          </div>
+        </div>
+        <div class="offer-body">
+          <ul class="clean" style="margin-bottom:14px;">
+            <li><strong>10 Client-Ready Video Ads/mo</strong> across up to 3 brands (90 hrs · ₹1.5L / $3.2k value)</li>
+            <li><strong>25 High-Contrast Statics/mo</strong> (35 hrs · ₹50k / $1.1k value)</li>
+            <li>48-hr SLA + <strong>20% Partner Margin</strong> on S4A Hero Films (25 hrs · ₹45k / $1.2k value)</li>
+            <li><strong>Normal In-House Cost:</strong> 150 hrs/mo · ₹2.45L/mo (India) / $5.5k/mo (UAE/US).</li>
+          </ul>
+          <span class="savings-tag">55–64% cheaper than 1 senior hire</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: TEAM ROLES & CONTENT ENGINE -->
+  <section id="team">
+    <div class="sec-header">
+      <div>
+        <div class="sec-num">06 / MONTHS 1–2 OPERATING SYSTEM</div>
+        <h2>3-Founder Role Split, AI Content Engine &amp; Programmatic SEO</h2>
+      </div>
+      <p class="sec-desc">Zero role overlap. Built so Arup protects 70% of his time for high-ticket outreach &amp; closing while content scales automatically.</p>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:24px;">
+      <div class="card">
+        <span class="pill pill-ink">CO-FOUNDER 1 · ARUP</span>
+        <h3>Face, Strategist, Design &amp; Sales</h3>
+        <ul class="clean">
+          <li><strong>Long-Form YouTube (Human on Camera):</strong> Serious funnel diagnostics, Distribution Match breakdowns, tracking/attribution &amp; GTM deep dives.</li>
+          <li><strong>60%+ Time on Revenue:</strong> Warm 7-yr SaaS network + ABM teardowns for funded India/UAE SaaS + closing Q1's 2 Studio slots.</li>
+          <li><strong>Direction:</strong> Website designs + Loom handoffs to Dev &amp; Editor.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="pill pill-red">CO-FOUNDER 2 · VIDEO &amp; OPS</span>
+        <h3>AI Avatar Shorts, Editing &amp; Redistribution</h3>
+        <ul class="clean">
+          <li><strong>All-Out AI Short-Form:</strong> Runs the 11-style <code>ur-noticed-character-video</code> (Zero-LatentSync v9 + eleven_v4) + Kinomate pipeline.</li>
+          <li><strong>Multi-Account Redistribution:</strong> Manages IG Collab (<code>@arup</code> × <code>@youarenoticed</code>) + 3 theme accounts: <strong><code>@noticed.ads</code></strong>, <strong><code>@noticed.growth</code></strong>, <strong><code>@noticed.stack</code></strong> (unique hooks/crops per account to prevent throttling).</li>
+          <li><strong>Client Ops:</strong> Executes S1/S2/S3 creative deliverables.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="pill pill-soft">CO-FOUNDER 3 · ENGINEERING</span>
+        <h3>Web, Lab SEO, Kinomate &amp; Client Martech</h3>
+        <ul class="clean">
+          <li><strong>Jan Weeks 1–2:</strong> Ship Two-Door site + <strong><code>/chatgpt-ads-library</code></strong> + 520 programmatic <code>/gtm/[brand]</code> pages + <strong>Distribution Match Calculator</strong> + L1 checkout.</li>
+          <li><strong>Jan Wk 3–Feb:</strong> Finalize <strong>Kinomate</strong> (Agency-first launch + 3–5 Founder beta pilots) + reusable Slack/Call-to-Kinomate connector template.</li>
+          <li><strong>Feb+:</strong> Client #1 CAPI/PostHog + Micro-Tool + SEO system.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Content Engine Summary (10 Topics · India Primary · US &amp; UAE Secondary)</h3>
+      <div class="grid-3" style="margin-top:12px;">
+        <div style="background:var(--paper);padding:14px;border-radius:10px;">
+          <strong style="color:var(--red);font-size:12px;text-transform:uppercase;">T1 · 40% Weight (Reach &amp; Authority)</strong>
+          <p style="font-size:13px;margin-top:6px;"><strong>Topics 1, 2, 6:</strong> SaaS Ad Breakdowns (5,405 ads), ChatGPT Sponsored Ads Spy (250 cards), India vs US vs UAE GTM Playbooks (520 playbooks).</p>
+        </div>
+        <div style="background:var(--paper);padding:14px;border-radius:10px;">
+          <strong style="color:var(--ink);font-size:12px;text-transform:uppercase;">T2 · 30% Weight (Trust &amp; Studio DFY)</strong>
+          <p style="font-size:13px;margin-top:6px;"><strong>Topics 3, 4, 5, 7:</strong> Tracking/CAPI Leaks (128 scenarios), Paid Ads Fixes (2,006 scenarios), 2027 AI SEO/AEO, Live SaaS Diagnostics (<em>Human Arup + Distribution Match</em>).</p>
+        </div>
+        <div style="background:var(--paper);padding:14px;border-radius:10px;">
+          <strong style="color:var(--green);font-size:12px;text-transform:uppercase;">T3 · 30% Weight (Viral &amp; Kinomate)</strong>
+          <p style="font-size:13px;margin-top:6px;"><strong>Topics 8, 9, 10:</strong> Open-Source SaaS Swaps (181 tools — framed for lean SaaS capital efficiency), AI Launch Film Remakes (real API bills), AI Agents &amp; Speed Drops.</p>
+        </div>
+      </div>
+      <p style="font-size:13px; color:var(--muted); margin-top:14px;"><strong>Bridging the Months 1–3 YouTube J-Curve (200–500 subs):</strong> Use at least 2 episodes/month in Jan–Feb as <strong>ABM Trojan Horses</strong> — pick real funded India/UAE SaaS targets, publish the diagnostic/launch remake publicly, and email the link straight to their Founder/CMO.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 7: 6-MONTH JOB-EXIT ROADMAP -->
+  <section id="roadmap">
+    <div class="sec-header">
+      <div>
+        <div class="sec-num">07 / 6-MONTH FINANCIAL ROADMAP</div>
+        <h2>The Calm, Retention-First Path to ₹5L+/Mo &amp; Leaving Your Job (June 2027)</h2>
+      </div>
+      <p class="sec-desc">Lab funds immediate cashflow in Jan–Feb while Studio closes max 2 high-retention clients per quarter.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Timeline</th>
+            <th>You Are Noticed Lab (Fast Cash)</th>
+            <th>You Are Noticed Studio (Max 2 New / Qtr)</th>
+            <th class="num">Est. Monthly Cashflow</th>
+            <th>Operational Milestone</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Jan 2027</strong><br/><small>Month 1</small></td>
+            <td>Ship <code>/chatgpt-ads-library</code>, 520 <code>/gtm</code> pages, Distribution Match Calc &amp; L1 SKUs (₹299–₹4,999) → <strong>₹75k–₹1.5L</strong></td>
+            <td>Warm SaaS network + ABM teardowns (funded India &amp; UAE SaaS) + Discovery calls <em>(₹0 assumed)</em></td>
+            <td class="num"><strong>₹0.75L – ₹1.5L</strong></td>
+            <td>Lab live; ₹10k/mo API &amp; ops costs fully self-funded.</td>
+          </tr>
+          <tr>
+            <td><strong>Feb – Mar 2027</strong><br/><small>Q1 Close</small></td>
+            <td>L1 SKUs + Launch <strong>Kinomate</strong> (Agency-first ₹99k/$1.49k + 3–5 Founder betas) → <strong>₹1.5L–₹2L/mo</strong></td>
+            <td>Close <strong>Q1 Max Cap: 2 Studio Clients</strong> (e.g. 2 × S1 60-Day Builds @ ₹1.75L–₹2.1L/mo each, or 1 India + 1 UAE) → <strong>₹3.5L–₹4.5L/mo</strong></td>
+            <td class="num"><strong>₹5.0L – ₹6.5L/mo</strong></td>
+            <td><strong>₹5L/mo threshold reached!</strong> Obsess over Q1 client results &amp; retention.</td>
+          </tr>
+          <tr class="addon-row">
+            <td><strong>Apr – Jun 2027</strong><br/><small>Q2 Compound</small></td>
+            <td>Organic programmatic SEO compounding + Kinomate USD/INR sales → <strong>₹2L+/mo</strong></td>
+            <td><strong>Retain Q1's 2 Clients</strong> into S2 Launch Push → S3 Growth Pods (₹3.5L–₹4.5L/mo MRR) + onboard <strong>2 New Q2 Studio Clients</strong> (India/UAE: ₹3.5L–₹5L/mo)</td>
+            <td class="num"><strong>₹8.0L – ₹11.5L/mo</strong></td>
+            <td><strong>June 2027: Safe Job Exit</strong> with 3–4 retained Studio accounts + 3+ months cash reserve banked.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 8: LOCKED DESIGN LANGUAGE (v3.2) & TEAM ASSET HUB -->
+  <section id="design-system">
+    <div class="sec-header">
+      <div>
+        <div class="sec-num">08 / LOCKED DESIGN LANGUAGE (v3.2) &amp; TEAM ASSET HUB</div>
+        <h2>Peeping Cyclops Identity, Locked Typography &amp; Production Assets</h2>
+      </div>
+      <p class="sec-desc">Everything Co-founder #2 (Video/Social) and Co-founder #3 (Dev) need to build <code>youarenoticed.com</code>, <code>lab.youarenoticed.com</code>, GTM blogs, and Kinomat pages with zero design friction.</p>
+    </div>
+
+    <div class="asset-btn-bar">
+      <a class="asset-btn primary" href="design-system/You_Are_Noticed_Design_Language_v3.pdf" target="_blank">Download 12-Page Brand PDF (v3.2)</a>
+      <a class="asset-btn yellow" href="design-system/brand-guide.html" target="_blank">View Web Brand Book</a>
+      <a class="asset-btn outline" href="design-system/examples/ui-showcase.html" target="_blank">Live Website &amp; Burn Test Showcase</a>
+      <a class="asset-btn outline" href="design-system/typography-lab.html?system=A" target="_blank">Typography Lab</a>
+      <a class="asset-btn outline" href="design-system/logo-concepts/logo-direction-board.html" target="_blank">Monster-Eye Merch Board</a>
+      <a class="asset-btn outline" href="design-system/tokens/tokens.css" target="_blank">tokens.css</a>
+      <a class="asset-btn outline" href="design-system/tokens/tokens.json" target="_blank">tokens.json</a>
+      <a class="asset-btn outline" href="DESIGN.md" target="_blank">DESIGN.md</a>
+    </div>
+
+    <!-- 8.1 Monster-Eye Logo Suite -->
+    <div class="card" style="margin-bottom:24px;">
+      <span class="pill pill-ink">LOCKED IDENTITY · 13 PURE OUTLINED VECTOR SVGS</span>
+      <h3 style="margin-top:8px;">The Peeping Cyclops Monster-Eye Suite (Retired Arcade Sticker &amp; Boring CCTV Eye)</h3>
+      <p style="font-size:13.5px; color:var(--muted); margin-top:4px;">100% pure vector <code>&lt;path&gt;</code> SVGs with zero external font dependency—drop directly into Next.js/Astro, Figma, Canva, Keynote, or HyperFrames. On the web, inline the masthead SVG so the pupil tracks the visitor's cursor.</p>
+
+      <div class="logo-showcase-grid">
+        <div class="logo-box yellow">
+          <div class="logo-stage">
+            <img src="design-system/logos/yan-stacked-peeping-light.svg" alt="Stacked Peeping Cyclops Light" style="max-height:118px; width:auto;" />
+          </div>
+          <div class="logo-links">
+            <a href="design-system/logos/yan-stacked-peeping-light.svg" download>stacked-light.svg</a>
+            <a href="design-system/logos/yan-mark-color.svg" download>mark-yellow.svg</a>
+            <a href="design-system/logos/yan-monster-cutout.svg" download>monster-cutout.svg</a>
+          </div>
+        </div>
+
+        <div class="logo-box dark">
+          <div class="logo-stage">
+            <img src="design-system/logos/yan-stacked-peeping-dark.svg" alt="Stacked Peeping Cyclops Dark" style="max-height:118px; width:auto;" />
+          </div>
+          <div class="logo-links">
+            <a href="design-system/logos/yan-stacked-peeping-dark.svg" download>stacked-dark.svg</a>
+            <a href="design-system/logos/yan-mark-dark.svg" download>mark-dark.svg</a>
+            <a href="design-system/logos/yan-mark-mono-white.svg" download>mono-white.svg</a>
+          </div>
+        </div>
+
+        <div class="logo-box">
+          <div class="logo-stage" style="flex-direction:column; gap:14px;">
+            <img src="design-system/logos/yan-lockup-studio.svg" alt="Studio Lockup" style="max-height:36px; width:auto;" />
+            <img src="design-system/logos/yan-lockup-lab.svg" alt="Lab Lockup" style="max-height:36px; width:auto;" />
+          </div>
+          <div class="logo-links">
+            <a href="design-system/logos/yan-wordmark-light.svg" download>wordmark-light.svg</a>
+            <a href="design-system/logos/yan-lockup-studio.svg" download>studio.svg</a>
+            <a href="design-system/logos/yan-lockup-lab.svg" download>lab.svg</a>
+            <a href="design-system/logos/yan-mark-mono-black.svg" download>mono-black.svg</a>
+          </div>
+        </div>
+
+        <div class="logo-box dark">
+          <div class="logo-stage" style="flex-direction:column; gap:14px;">
+            <img src="design-system/logos/yan-lockup-studio-dark.svg" alt="Studio Dark Lockup" style="max-height:36px; width:auto;" />
+            <img src="design-system/logos/yan-lockup-lab-dark.svg" alt="Lab Dark Lockup" style="max-height:36px; width:auto;" />
+          </div>
+          <div class="logo-links">
+            <a href="design-system/logos/yan-wordmark-dark.svg" download>wordmark-dark.svg</a>
+            <a href="design-system/logos/yan-lockup-studio-dark.svg" download>studio-dark.svg</a>
+            <a href="design-system/logos/yan-lockup-lab-dark.svg" download>lab-dark.svg</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8.2 Exact 5-Color Discipline & Locked Typography -->
+    <div class="grid-2" style="margin-bottom:24px;">
+      <div class="card">
+        <span class="pill pill-yellow">EXACT 5-COLOR DISCIPLINE</span>
+        <h3 style="margin-top:8px;">Palette &amp; Non-Negotiable Contrast Law</h3>
+        <div class="swatch-strip">
+          <div class="sw-chip"><div class="sw-color" style="background:#080808;"></div><div class="sw-meta"><strong>Ink</strong><code>#080808</code></div></div>
+          <div class="sw-chip"><div class="sw-color" style="background:#FFFFFF;border-bottom:1px solid #EEE;"></div><div class="sw-meta"><strong>White</strong><code>#FFFFFF</code></div></div>
+          <div class="sw-chip"><div class="sw-color" style="background:#F6F4EF;"></div><div class="sw-meta"><strong>Paper</strong><code>#F6F4EF</code></div></div>
+          <div class="sw-chip"><div class="sw-color" style="background:#FFD400;"></div><div class="sw-meta"><strong>Yellow</strong><code>#FFD400</code></div></div>
+          <div class="sw-chip"><div class="sw-color" style="background:#EF001D;"></div><div class="sw-meta"><strong>Red</strong><code>#EF001D</code></div></div>
+        </div>
+        <ul class="clean">
+          <li><strong>Rule 1:</strong> Never set Signal Yellow text on White or Paper. Always pair <code>#FFD400</code> with <code>#080808</code> ink.</li>
+          <li><strong>Rule 2:</strong> Zero purple/cyan SaaS gradients, zero frosted glassmorphism, zero neon glows.</li>
+          <li><strong>Rule 3:</strong> Studio alternates bold flat color blocks; Lab stays calm Warm Paper (<code>#F6F4EF</code>) + crisp White cards.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="pill pill-red">LOCKED TYPOGRAPHY · 100% GOOGLE FONTS (SIL OFL)</span>
+        <h3 style="margin-top:8px;">Ogilvy Press × Bricolage Grotesque</h3>
+        <div style="display:grid; gap:10px; margin-top:12px;">
+          <div style="background:var(--yellow); padding:12px 16px; border-radius:8px; border:1px solid var(--ink);">
+            <div style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:26px; line-height:0.96; letter-spacing:-0.035em;">YOU ARE NOTICED<span style="display:inline-block;width:6px;height:6px;background:var(--red);margin-left:3px;"></span></div>
+            <div style="font-size:11.5px; margin-top:4px;"><strong>Bricolage Grotesque 800</strong> — Studio Heroes, Posters &amp; YouTube Thumbnails</div>
+          </div>
+          <div style="background:var(--paper); padding:12px 16px; border-radius:8px; border:1px solid var(--border);">
+            <div class="editorial-serif" style="font-size:19px; line-height:1.4;"><em>Why Meta Ads Fail for Indian SaaS Founders</em> — 3,000-word GTM teardown reading.</div>
+            <div style="font-size:11.5px; color:var(--muted); margin-top:4px;"><strong>Newsreader Optical Serif (400/600 + Italic)</strong> — Long-Form Blogs, 520 GTM Studies &amp; Pull-Quotes</div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="background:var(--paper); padding:10px 12px; border-radius:8px; border:1px solid var(--border); font-size:12px;">
+              <strong style="font-size:14px;">Geist (400–800)</strong><br/><span style="color:var(--muted);">Nav, UI, H1–H3 &amp; Lab Cards</span>
+            </div>
+            <div style="background:var(--ink); color:var(--white); padding:10px 12px; border-radius:8px; font-size:12px;">
+              <strong class="mono-font" style="color:var(--yellow); font-size:13px;">JetBrains Mono</strong><br/><span style="color:#B4B4BC;">CPC Math, Receipts &amp; Code</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8.3 Upgraded Chrome-Free Editorial Photography & Campaign Plates -->
+    <div class="card" style="margin-bottom:24px;">
+      <span class="pill pill-ink">BESPOKE CHROME-FREE PHOTOGRAPHIC PLATES</span>
+      <h3 style="margin-top:8px;">Production Art Plates &amp; Campaign Extensions</h3>
+      <p style="font-size:13.5px; color:var(--muted); margin-top:4px;">Zero baked-in old logos or fake browser chrome. Click any plate to download the full-resolution asset.</p>
+
+      <div class="plates-grid">
+        <div class="plate-card">
+          <img src="design-system/examples/hero_saas_peeping_v3.jpg" alt="Studio Peeping Laptop Hero Plate" />
+          <div class="p-info">
+            <h4>01. Studio Peeping-Laptop Hero</h4>
+            <p>Solid #FFD400 left 40% type zone + grounded founder &amp; 3D peeping characters.</p>
+            <a href="design-system/examples/hero_saas_peeping_v3.jpg" target="_blank">Download hero_saas_peeping_v3.jpg →</a>
+          </div>
+        </div>
+        <div class="plate-card">
+          <img src="design-system/examples/eavesdrop_engine_plate.jpg" alt="Eavesdrop Engine Still-Life Plate" />
+          <div class="p-info">
+            <h4>02. S1 Eavesdrop Engine Still-Life</h4>
+            <p>Teenage Engineering × Pentagram props for S1 Systems &amp; Kinomat pages.</p>
+            <a href="design-system/examples/eavesdrop_engine_plate.jpg" target="_blank">Download eavesdrop_engine_plate.jpg →</a>
+          </div>
+        </div>
+        <div class="plate-card">
+          <img src="design-system/examples/agency_crane_v3.jpg" alt="Crane Period Plate" style="object-position:right center;" />
+          <div class="p-info">
+            <h4>03. Agency Crane ("2 px left.")</h4>
+            <p>Pure gallery-white sweep + tiny hardhat art director hoisting the red square period.</p>
+            <a href="design-system/examples/agency_crane_v3.jpg" target="_blank">Download agency_crane_v3.jpg →</a>
+          </div>
+        </div>
+        <div class="plate-card">
+          <img src="design-system/examples/lab_burglar_v3.jpg" alt="Burglar Lab Doorway Plate" style="object-position:left center;" />
+          <div class="p-info">
+            <h4>04. Lab Burglar Doorway</h4>
+            <p>Alert Red sweep + white-gloved burglar stealing a 3D yellow "?" for Lab entry.</p>
+            <a href="design-system/examples/lab_burglar_v3.jpg" target="_blank">Download lab_burglar_v3.jpg →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8.4 Dev Pre-Ship Quality Gate -->
+    <div class="callout dark-callout" style="margin-bottom:0;">
+      <p><strong>Pre-Ship Anti-Slop Gate (Co-founder #3):</strong> Global design skills installed (<code>hallmark</code>, <code>impeccable</code>, <code>frontend-design</code>, <code>emil-design-eng</code>, <code>you-are-noticed-web</code>). Before deploying any page, run <code style="color:var(--yellow);">node ~/.agents/skills/hallmark/scripts/sloplint.mjs &lt;page.html&gt; --genre editorial --render</code> and confirm <strong>0 FAIL</strong>. Never mention internal database names publicly and always label Kinomat as a <strong>100% native desktop app (no cloud)</strong>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <strong style="color:#fff;font-family:'Bricolage Grotesque',sans-serif;">YOU ARE NOTICED<span style="display:inline-block;width:6px;height:6px;background:var(--red);margin-left:3px;"></span></strong> · Internal Co-Founder Master Strategy, Offer Playbook &amp; Design Hub (v3.2 Locked)<br/>
+      <span>Evidence verified 27 Dec 2026 · Locked Identity: Peeping Cyclops + Bricolage Grotesque / Newsreader / Geist / JetBrains Mono.</span>
+    </div>
+    <div style="text-align:right;">
+      <span style="color:#FFD400;font-weight:600;">Original creative craft. Data that speaks for itself.</span><br/>
+      <span>Studio (Max 2 New/Qtr Internal · 5 Public) · Lab (Global Scale)</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Currency toggle
+  document.querySelectorAll('.currency-toggle button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.currency-toggle button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.body.classList.remove('mode-both', 'mode-inr', 'mode-usd');
+      document.body.classList.add('mode-' + btn.dataset.mode);
+    });
+  });
+
+  // Evidence tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
